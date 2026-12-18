@@ -292,6 +292,45 @@ html.light #world{filter:none}
  #ui .panel:not(.card) .row button svg,#ui .panel:not(.card) .app-actions svg,.panel:not(.card) .en{display:none}
  #ui .panel:not(.card) .row button,#ui .panel .app-actions button{font-size:13px}
 }
+#ui .familyPanel{width:min(790px,95vw);padding:clamp(13px,3.3vh,30px);gap:clamp(8px,2.5vh,24px)}
+.families{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.families button{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;white-space:normal;background:radial-gradient(ellipse at 50% 0%,#805532 0%,#372931 72%);border-color:#fcbd625e;gap:12px;padding:15px 11px;border-radius:22px}
+.families button:nth-child(2){background:radial-gradient(ellipse at 50% 0%,#2e7b75,#142f3b 72%);border-color:#7aecd78c}
+.families button:nth-child(3){background:radial-gradient(ellipse at 50% 0%,#4e537d,#23243d 72%);border-color:#c1bafe7d}
+.families svg{width:100%;height:clamp(65px,18vh,143px);filter:drop-shadow(0 6px 7px #0b112077)}
+.families b{font:700 clamp(14px,1.9vw,19px) lemon;color:#ffdf92}
+.families button:nth-child(2) b{color:#a2f2d3}
+.families small{line-height:1.6;font-size:15px;color:#f4eee4}
+.families span{margin-top:auto;padding-top:8px;border-top:1px solid #fff2;font-size:14px;color:#ffe2a1;width:94%}
+.partyExplain{background:#09192799;padding:10px 14px;line-height:1.7;border-radius:16px;font-size:16px}
+#blind{position:absolute;inset:-15vh -15vw;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#254c50,#0a1524 49%);z-index:4;gap:12px;color:#ffdfa1;text-align:center}
+#blind b{font:700 clamp(30px,10vh,82px) lemon}
+#blind strong{font:700 clamp(17px,4vh,26px) lemon}
+#blind small{max-width:80vw}
+#hud.party #nav{z-index:5}
+#hud.party #hint{white-space:normal;line-height:1.5;pointer-events:none}
+#hud.party #status:not(:empty){background:#0d1c30d9;border-radius:15px;padding:5px 12px;max-width:70%;width:max-content;left:50%;transform:translateX(-50%);border:1px solid #ffc56d44}
+#hud.party #vaultBadge{white-space:normal}
+#hud.party #labels span{font-size:13px;border:1px solid var(--team);background:#081625d4}
+#hud.party #clock{gap:6px}
+@media(max-width:620px) and (orientation:portrait){
+ .families{grid-template-columns:1fr;gap:10px}
+ .families button{display:grid;grid-template-columns:26% 1fr;text-align:right;gap:5px 10px;padding:12px}
+ .families svg{grid-row:1/4;height:72px}
+ .families small{font-size:14px}
+ .families span{padding-top:3px;font-size:12px}
+ #hud.party #status:not(:empty){top:97px;font-size:13px}
+ #hud.party #clock{top:58px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #ui .familyPanel h2{font-size:18px}
+ .families{gap:7px}.families svg{height:clamp(48px,16vh,81px)}
+ .families button{padding:7px;gap:5px}
+ .families small,.families span{font-size:12px;line-height:1.4}
+ #hud.party #hint{max-width:46%;font-size:12px}
+ #hud.party #status:not(:empty){font-size:13px;top:20%}
+}
+#hud.party #labels span{max-width:115px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 </style><script>
 const AppShell=(()=>{
  const local=!/^https?:$/.test(location.protocol),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
@@ -324,8 +363,8 @@ const AppShell=(()=>{
   document.getElementById('tryInstall').hidden=!promptEvent||kind!=='setup'
   if(!box.open)box.showModal()
  }
- const revision='59134d233d',prefix='cc-check:'+location.pathname.replace(/index\.html$/,'')
- let verified=false,testing=false,blocked=false,needsCheck=false
+ const revision='996f18a755',prefix='cc-check:'+location.pathname.replace(/index\.html$/,'')
+ let verified=false,testing=false,needsCheck=false
  function saved(){try{return localStorage.getItem(prefix)}catch{return null}}
  function record(v){try{localStorage.setItem(prefix,v)}catch{}}
  function say(t,msg,kind,button='',fn=null){
@@ -336,70 +375,103 @@ const AppShell=(()=>{
  function bootCheck(){
   if(!standalone()||saved()===revision)return
   needsCheck=true
-  let interrupted=saved()==='testing'||saved()==='failed'
-  say(interrupted?'خلّينا نخفّف الحمل':'فحص النسخة الجديدة',interrupted?'الفحص السابق ما اكتمل بنجاح. الأفضل تترك التطبيق مغلقًا وتلعب من المتصفح.':'قبل الجولة، نجرّب مشهدًا من اللعبة لثوانٍ ونتأكد إن الحركة واضحة على جهازك.','update',interrupted?'إعادة الفحص':'ابدأ الفحص',probe)
+  let interrupted=saved()==='testing'||saved()==='failed'||saved()==='retry'
+  say(interrupted?'خلّينا نخفّف الحمل':'فحص النسخة الجديدة',interrupted?'أغلق التطبيقات الثقيلة ثم أعد الفحص قبل اللعب.':'قبل الجولة، نجرّب مشهدًا من اللعبة لثوانٍ ونتأكد إن الحركة واضحة على جهازك.','update',interrupted?'إعادة الفحص':'ابدأ الفحص',probe)
  }
- function pushBack(){
-  verified=false;blocked=true;record('failed')
-  say('خلّيك على المتصفح','ما قدرنا نتأكد من سلاسة اللعب. تجنّب التثبيت على هذا الجهاز.','failed')
+ // Retain a short run of actual gameplay for this tab and these graphics settings.
+ let liveSample=[],since=0,playAt=0,sampleKey='',historyCheck=null
+ function signature(){return [me.quality,me.rate,me.adaptive,innerWidth,innerHeight,devicePixelRatio].join(':')}
+ function noteFrame(now){
+  if(!window.gameReady||!S||menu!=='play'||S.done||document.hidden||gpuLost||window.checking||S.prep>0||renderer.info.render.triangles<10){
+   playAt=0;return
+  }
+  const stamp=signature(),dt=now-playAt
+  if(!playAt||stamp!==sampleKey||dt<=0){since=now;liveSample=[];sampleKey=stamp}
+  else if(now-since>900)liveSample.push(dt)
+  playAt=now
+  if(now-since>5900&&liveSample.length>5){
+   historyCheck={stamp,time:Date.now(),data:liveSample.slice(-850)}
+   liveSample=[];since=now-900
+  }
+ }
+ document.addEventListener('visibilitychange',()=>{playAt=0})
+ function evaluateSpeed(samples,real=false){
+   if(samples.length<8)return checkIssue('المشهد بطيء جدًا','استغرق عرض الإطارات وقتًا طويلًا. جرّب إغلاق التطبيقات الأخرى قبل إعادة الفحص.')
+   const sorted=samples.slice().sort((a,b)=>a-b)
+   const rate=Math.round(1000*samples.length/samples.reduce((n,v)=>n+v,0))
+   const report=(real?'في جولتك الأخيرة ':'في اختبار الحركة ')+ar(rate)+' إطارًا بالثانية في المتوسط. '
+   if(rate<18||sorted[Math.floor(sorted.length*.85)]>92||sorted.filter(x=>x>300).length>2)
+    return checkIssue('الحركة متقطّعة',report+'جرّب إغلاق التطبيقات الثقيلة وأعد الفحص. حاليًا ننصحك باللعب من المتصفح.')
+   record(revision);verified=true;needsCheck=false
+   if(standalone())say('النسخة جاهزة',report+'استمتع بالجولة!','ready','متابعة',()=>document.getElementById('installSheet').close())
+   else say('البيت جاهز!',report+'الفحص يقيس أداء اللعبة فقط. إذا سبق وعلّقت الشاشة الرئيسية، خليك على المتصفح.','checked','متابعة التثبيت',install)
+ }
+ function checkIssue(title,msg,kind='failed'){
+  verified=false;record('retry')
+  say(title,msg,kind,'إعادة الفحص',probe)
  }
  async function probe(){
   if(testing)return
-  const sheet=document.getElementById('installSheet')
-  if((navigator.deviceMemory||4)<2||(navigator.hardwareConcurrency||4)<2||!window.PointerEvent)return pushBack()
   if(window.gameReady&&S&&online)return say('جولتك مستمرّة','افحص التثبيت بعد الجولة حتى تظلّ متصلًا بأصدقائك.','busy')
-  testing=window.checking=true;verified=false
-  record('testing')
-  say('نجرب الحركة…','نفحص سلاسة اللعب في البيت نفسه.','testing')
-  let cancelled=false,started=false
-  const cancel=()=>{cancelled=true}
+  if(!window.PointerEvent)return say('المتصفح قديم','حدّث المتصفح لتشغيل أزرار اللعبة.','failed')
+  if(historyCheck&&window.gameReady&&!gpuLost&&!window.stopped&&!renderer.getContext().isContextLost()&&historyCheck.stamp===signature()&&Date.now()-historyCheck.time<90000){
+   const sample=historyCheck;historyCheck=null;return evaluateSpeed(sample.data,true)
+  }
+  const sheet=document.getElementById('installSheet'),txt=document.getElementById('instText')
+  let started=false,stop=false,active=false
+  const next=()=>new Promise(ok=>requestAnimationFrame(ok))
+  const cancel=()=>{stop=true}
+  testing=window.checking=true;verified=false;record('testing')
+  say('نجهّز البيت…','سنقيس الحركة داخل اللعبة بعد اكتمال التحميل.','testing')
   sheet.addEventListener('close',cancel)
   document.addEventListener('visibilitychange',cancel)
-  const next=()=>new Promise(ok=>requestAnimationFrame(ok))
   try{
    await next()
    await window.loadGame()
-   if(cancelled)return
+   if(stop)return
    halt()
-   const gl=renderer.getContext()
-   if(gl.isContextLost()||gl.drawingBufferWidth<185||gl.drawingBufferHeight<165)throw Error('context')
-   const active=!!S
-   const state=active?S:House.create({bots:5,cats:3,mode:7},[me])
+   let gl=renderer.getContext()
+   if(gl.isContextLost()||gpuLost)throw Error('gpu')
+   active=!!S
+   const state=active?S:House.create({bots:3,cats:1,mode:0},[me])
    if(!active){started=true;start(state,0,true);menu='check';$('hud').hidden=$('touch').hidden=true}
-   let begin=0,prev=0,worst=0,frames=0,slow=0,warm=0,nonBlank=false
-   while(!cancelled){
-    const t=await next()
-    if(cancelled||!sheet.open||document.hidden)return
-    if(gpuLost||gl.isContextLost())throw Error('context')
-    const gap=t-prev
-    if(prev&&gap<sceneRate)continue
+   let samples=[],warm=0,time=0,prev=0,frames=0,verySlow=0,show=-1
+   while(!stop){
+    let t=await next()
+    if(stop||!sheet.open||document.hidden)return
+    if(gpuLost||gl.isContextLost()||gl.drawingBufferWidth<1||gl.drawingBufferHeight<1)throw Error('gpu')
+    if(prev&&t-prev<(me.rate===30?31:me.rate===60?15:sceneRate))continue
+    let gap=prev?t-prev:16.67
     prev=t
-    if(warm>=4){
-     if(!begin)begin=t
-     else{worst=Math.max(worst,gap);if(gap>72)slow++}
-     frames++
+    if(warm>=7){
+     samples.push(gap);time+=gap
+     let n=Math.min(100,Math.floor(time/240)*10)
+     if(show!==n){show=n;txt.textContent='نقيس سلاسة الحركة داخل البيت… '+ar(n)+'٪'}
+     if(time>=2400&&samples.length>=12||time>4500||samples.length>=360)break
     }
-    if(!active)for(let j=0;j<2;j++)House.step(state,1/60,[{x:Math.sin(state.t*2)*.55,z:-.48,run:true,actions:frames===12&&j===0?['jump']:[]}])
-    if(!active)yaw=.44*Math.sin(state.t*2.4)
-    renderGame(t*.001,1/30);submitFrame(t*.001)
+    if(!active){
+     for(let i=0;i<Math.min(4,Math.max(1,Math.round(gap/16.667)));i++)House.step(state,1/60,[{x:Math.sin(state.t*2)*.55,z:-.48,run:true,actions:frames===10&&i===0?['jump']:[]}])
+     yaw=.48*Math.sin(state.t*2.4)
+    }
+    renderGame(t*.001,Math.min(.085,gap/1000));submitFrame(t*.001)
     if(renderer.info.render.triangles<10)throw Error('empty')
-    if(warm===2||frames===8||frames===22){
-     const n=Math.min(220,gl.drawingBufferWidth),pixels=new Uint8Array(n*4)
-     gl.readPixels((gl.drawingBufferWidth-n)>>1,gl.drawingBufferHeight>>1,n,1,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
-     nonBlank=pixels.some((x,i)=>i%4===0&&Math.abs(x-pixels[0])>12)
-    }
+    if(warm===4)document.getElementById('instTitle').textContent='فحص الأداء'
+    if(warm>1&&gap>700&&++verySlow>=3)break
     warm++
-    if(worst>260||warm>2&&performance.now()-t>550)throw Error('overload')
-    if(begin&&t-begin>=2200)break
+    if(warm===7)frames=0
+    else if(warm>7)frames++
    }
-   if(cancelled)return
-   if(gl.isContextLost()||!nonBlank||(frames-1)*1000/(prev-begin)<22||worst>180||slow>frames*.09)throw Error('unstable')
-   record(revision);verified=true;needsCheck=false
-   if(standalone())say('النسخة جاهزة','الحركة كانت سلسة في الفحص. استمتع بجولتك!','ready','متابعة',()=>sheet.close())
-   else say('الحركة سلسة في الفحص','الفحص يقيس اللعب فقط. إذا سبق وعلّقت الشاشة الرئيسية، خليك على المتصفح ولا تثبّت اللعبة.','checked','متابعة التثبيت',install)
-  }catch{if(!cancelled&&sheet.dataset.kind!=='graphics')pushBack()}
-  finally{
-   if(cancelled)record('cancelled')
+   if(stop)return
+   if(gl.isContextLost()||gpuLost)throw Error('gpu')
+   evaluateSpeed(samples)
+  }catch(err){
+   if(!stop&&sheet.dataset.kind!=='graphics'){
+    console.warn('Game check',err)
+    if(!window.gameReady)say('التحميل ما اكتمل','تحقّق من الاتصال ومن رفع ملفات اللعبة كاملة ثم أعد تحميل الصفحة.','failed','إعادة التحميل',()=>location.reload())
+    else checkIssue('لم يكتمل الفحص',err.message==='gpu'?'انقطع الرسم. انتظر رجوع المشهد ثم أعد المحاولة.':'تعذّر قياس المشهد. أعد المحاولة والصفحة مفتوحة، أو جرّب الفحص من استراحة الجولة.')
+   }
+  }finally{
+   if(stop)record('cancelled')
    sheet.removeEventListener('close',cancel);document.removeEventListener('visibilitychange',cancel)
    window.checking=testing=false
    if(started)homeUI()
@@ -409,7 +481,7 @@ const AppShell=(()=>{
  function install(){
   if(standalone())return
   if(local||!window.isSecureContext)return notice('تثبيت اللعبة','افتح رابط اللعبة المنشور في Chrome.','local')
-  if(blocked)return pushBack()
+
   if(!verified||!['checked','setup'].includes(document.getElementById('installSheet').dataset.kind))return probe()
   return commitInstall()
  }
@@ -484,7 +556,7 @@ const AppShell=(()=>{
   nav?.insertAdjacentHTML('beforeend',fsButton(true));refresh()
   if(!local&&isSecureContext&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
  })
- return {expand,install,refresh,row,fsButton,standalone,bootCheck,get pending(){return needsCheck}}
+ return {noteFrame,expand,install,refresh,row,fsButton,standalone,bootCheck,get pending(){return needsCheck}}
 })()
 
 
@@ -492,7 +564,7 @@ const AppShell=(()=>{
 </head><body data-cheese-pulse>
 <dialog dir="rtl" id="installSheet" aria-labelledby="instTitle"><img src="./mouse-192.png" alt=""><h2 id="instTitle"></h2><p id="instText"></p><button hidden class="primary" id="confirmCheck"></button><button hidden class="primary" id="tryInstall" onclick="AppShell.install()">تثبيت اللعبة</button><button onclick="this.closest('dialog').close()">إغلاق</button></dialog>
 <canvas id="world"></canvas><div id="veil"></div>
-<div id="hud" hidden>
+<div id="hud" hidden><div id="blind" hidden></div>
 <div id="pulseFlash" hidden></div><div id="chase" hidden></div>
 <div id="threat" hidden><svg viewBox="0 0 64 28"><path fill="currentColor" stroke="#471522" stroke-width="3" d="M4 23Q32 6 60 23L32 3Z"/></svg></div>
 <div id="pull" hidden><b id="tugName"></b><div><i id="strain"></i></div></div>
@@ -512,7 +584,7 @@ const breeds=[
  {name:'سُلطان',coat:0xf68e36,mark:0xa8421a,eyes:0x64e09c,band:0xd3273a,dot:'#ff8b32'},
  {name:'لُؤلؤة',coat:0xfffbf5,mark:0x95849f,eyes:0x55ccff,band:0xb34fc3,dot:'#fff9fa'},
  {name:'لَيْل',coat:0x343349,mark:0x16172a,eyes:0xffbb31,band:0x1cbbae,dot:'#6f79df'}]
-const names=['فِتْفِت','بُندُق','لَوز','فُلفُل','مِشمِش','سُكّر'], rooms=['المطبخ','غرفة الطعام','الصالة','غرفة الألعاب','المخزن','المغسلة','العلّية','القبو','الورشة'], modes=['حصّة الزعيم','العجلة العملاقة','ليلة القطط','الكلّ معًا','سباق التوصيل','جبنة منتصف الليل','فوضى منزلية','استكشاف حر'], kinds=['شيدر','سويسري','موزاريلا','كريمي','بارميزان','أزرق','حلّوم','مدخّن','ذهبي','منتصف الليل']
+const names=['فِتْفِت','بُندُق','لَوز','فُلفُل','مِشمِش','سُكّر'], rooms=['المطبخ','غرفة الطعام','الصالة','غرفة الألعاب','المخزن','المغسلة','العلّية','القبو','الورشة'], modes=['حصّة الزعيم','العجلة العملاقة','ليلة القطط','الكلّ معًا','سباق التوصيل','جبنة منتصف الليل','فوضى منزلية','استكشاف حر','تخبّأ بالجبنة','سرقة التاج'], kinds=['شيدر','سويسري','موزاريلا','كريمي','بارميزان','أزرق','حلّوم','مدخّن','ذهبي','منتصف الليل']
 const cells=[[0,0],[-28,0],[28,0],[0,-28],[-28,-28],[28,-28],[-28,-56],[28,-56],[0,-56]]
 const vault={x:28,z:-68.05,w:6.6,d:2.85},capacity=24
 function keyCount(s){let n=0;for(let k of keys)n+=(s.unlocked>>k.i)&1;return n}
@@ -715,6 +787,7 @@ const quests=['أوصل أول قطعة','أوصل قطعة في أول ٣٠ ث�
 const badge=(p,i)=>{if(!(p.quest&1<<i)){p.quest|=1<<i;p.achievement=i;p.achTime=3}}
 function create(opts,people){
  const o={mode:0,bots:3,mins:10,diff:2,cats:1,trick:true,...opts},m=o.mode
+ if(m>=8){o.cats=0;o.bots=Math.max(2-people.length,o.bots);o.trick=false}
  let s={o,t:0,left:m==7?-1:o.mins*60,ps:people.map((a,i)=>player(i,a)),cs:[],cats:[],traps:[],done:false,total:0,moved:0,unlocked:0,event:0,evTime:0,doors:0,robots:[],boss:'',say:0,stock:capacity,seed:(Math.random()*4294967296)>>>0}
  for(let i=people.length;i<Math.min(6,people.length+o.bots);i++)s.ps.push(player(i,{name:names[i],skin:i,hat:i%6,coat:i%6,glasses:i==3?1:0},true))
  function cheese(x,z,k,size,lock=-1){let mass=[.25,.7,2,4.5,9][size]*(k==4?1.16:1);s.cs.push({id:s.cs.length,origin:area({x,z}),high:floor(x,z)>1,x,z,y:floor(x,z),k,size,lock,mass,r:[.25,.43,.61,.84,1.13][size],value:Math.round([12,26,52,98,185][size]*(1+k*.12)),vx:0,vz:0,spin:0,done:false,first:-1,best:Math.hypot(x,z-10),eff:{},assist:{},cart:false})}
@@ -761,6 +834,7 @@ function create(opts,people){
  }
  for(let i=0;i<(m==2?3:o.cats);i++)s.cats.push({breed:i,name:breeds[i].name,walk:0,x:[0,-26,27][i],z:[-20,-4,-32][i],a:0,y:0,state:0,target:-1,wait:5+i*2})
  for(let i=0;i<(m==6?8:3);i++)s.robots.push({x:0,z:-10,y:0})
+ if(m>=8)arenaStart(s,rnd,cheese)
  return s
 }
 const holders=(s,c)=>s.ps.filter(p=>p.hold==c.id)
@@ -864,7 +938,265 @@ function ai(s,p){
  let l=dist(goal,p)||1
  return b.input={x:(goal.x-p.x)/l,z:(goal.z-p.z)/l,run:(!!panic||d>=3&&p.e>40),rate:.56+d*.1}
 }
+// Both party modes use the three connected rooms on the middle floor.
+const arenaBase=[{x:-28,z:-28,y:0},{x:28,z:-28,y:0}]
+const arenaOut=p=>p.found||p.seeker&&p.tries===0
+function arenaStart(s,rnd,cheese){
+ const seek=s.o.mode===8,n=s.ps.length
+ s.seek=seek;s.prep=seek?20:4;s.left=[60,90,150][s.o.duration??1]||90
+ if(!seek)s.left*=2
+ s.goals=[0,0];s.carriers=[-1,-1];s.winner=-1;s.notice='';s.flash=0
+ const ids=s.ps.map(p=>p.id)
+ for(let j=n-1;j>0;j--){const l=Math.floor(rnd()*(j+1));[ids[l],ids[j]]=[ids[j],ids[l]]}
+ if(s.o.role===1||s.o.role===2){ids.splice(ids.indexOf(0),1);if(s.o.role===1)ids.unshift(0);else ids.push(0)}
+ const searchers=n>=4?2:1
+ for(const p of s.ps){
+  p.seeker=seek&&ids.indexOf(p.id)<searchers
+  p.team=seek?(p.seeker?0:1):p.id%2
+  p.tries=p.seeker?5:0;p.found=false;p.morph=false;p.swap=1;p.inspect=0;p.nextCheck=0;p.recover=0;p.dash=0;p.inv=0
+  if(p.seeker&&p.bot)p.cool=31+Math.random()*7;p.scan=0;p.clue=-1;p.band=0;p.flavor=[0,1,2,8][Math.floor(rnd()*4)];p.brain={pace:.9+rnd()*.14}
+  const j=ids.indexOf(p.id)
+  p.x=seek?(p.seeker?j*2-1:(j-2.6)*1.26):arenaBase[p.team].x+(p.team?-1.85:1.85)
+  p.z=seek?(p.seeker?-19:-30):-28+((p.id>>1)-Math.floor((n-1-p.team)/2)/2)*1.9
+  p.a=seek?Math.PI:p.team?-Math.PI/2:Math.PI/2
+  if(seek&&!p.seeker&&p.bot){
+   let x=(Math.floor(rnd()*3)-1)*28
+   p.brain.spot={x:x+rnd()*5-2.5,z:-36+rnd()*15}
+  }
+ }
+ const reserve=s.cs.slice(-24)
+ s.cs.length=0
+ if(seek){
+  for(let x of [-28,0,28]){
+   let count=0
+   for(let j=0;j<160&&count<(n===6?6:7);j++){
+    const q={x:x+rnd()*22-11,z:-38+rnd()*19}
+    if(solid(q.x,q.z,1.06)||floor(q.x,q.z)>0||s.ps.some(p=>dist(q,p)<1.9)||s.cs.some(c=>dist(q,c)<3))continue
+    cheese(q.x,q.z,[0,1,2,8][Math.floor(rnd()*4)],2)
+    s.cs[s.cs.length-1].spin=rnd()*13.65;count++
+   }
+   cheese(x-9,-32,1,2)
+  }
+ }
+ for(let c of reserve){c.id=s.cs.length;s.cs.push(c)}
+}
+function announce(s,msg){s.notice=msg;s.flash=2.55}
+function inspectList(s,p){
+ const visible=o=>near(p,o,2.65)&&clear(p,o,.07)
+ const lst=s.cs.filter(c=>!c.done&&visible(c))
+ for(const q of s.ps)if(!q.seeker&&!q.found&&visible(q))lst.push(q)
+ return lst.sort((a,b)=>dist(p,a)-dist(p,b))
+}
+function morph(s,p,on){
+ if(on&&(!p.grounded||s.cs.some(c=>!c.done&&near(p,c,1.18))||s.ps.some(q=>q!==p&&q.morph&&!q.found&&near(p,q,1.18)))){
+  tell(p,'اترك مسافة صغيرة بينك وبين أي جبنة');return
+ }
+ p.morph=on;p.vx=p.vz=p.walk=0
+ tell(p,on?'أنت جبنة الآن • اثبت مكانك':'رجعت فأرًا!')
+}
+function investigate(s,p){
+ if(!p.tries||p.nextCheck>0||s.prep>0)return
+ const list=inspectList(s,p)
+ if(!list.length){tell(p,'اقترب من قطعة حتى تظهر الحلقة');return}
+ const a=list[p.inspect%list.length]
+ p.tries--;p.nextCheck=.6;p.inspect=0
+ if(a.seeker===false){
+  a.found=true;a.morph=false;a.walk=0;a.caught++;p.score+=60;p.count++
+  announce(s,p.name+' كشف '+a.name+'!');tell(p,'أمسكته!');tell(a,'انكشف مكانك')
+ }else{
+  a.done=true;tell(p,'جبنة حقيقية! بقي '+p.tries+' فحوص')
+ }
+}
+function hideAct(s,p,a){
+ if(p.seeker){
+  if(s.prep>0||!p.tries)return
+  if(a==='grab')investigate(s,p)
+  if(a==='cart')p.inspect=(p.inspect+1)%Math.max(1,inspectList(s,p).length)
+  if(a==='help'&&!p.cool){
+   const q=s.ps.filter(o=>!o.seeker&&!o.found).sort((a,b)=>dist(p,a)-dist(p,b))[0]
+   if(q){p.clue=area(q);p.band=Math.floor(dist(p,q)/5);p.scan=6;p.cool=16;p.call=.7;tell(p,'أثر قريب في '+rooms[p.clue])}
+  }
+ }else{
+  if(a==='grab'&&!p.nextCheck){morph(s,p,!p.morph);p.nextCheck=.28}
+  if(a==='help'&&p.swap){
+   if(!p.morph||s.prep>0)return tell(p,'تبديل المكان متاح للجبنة بعد بدء البحث')
+   const c=s.cs.filter(c=>!c.done&&area(c)===area(p)&&dist(c,p)>3&&dist(c,p)<14).sort((a,b)=>dist(p,a)-dist(p,b))[0]
+   if(!c)return tell(p,'لا توجد جبنة مناسبة للتبديل هنا')
+   for(let k of ['x','y','z'])[p[k],c[k]]=[c[k],p[k]]
+   p.swap=0;p.surface=p.y;p.call=.7;tell(p,'بدّلت مكانك مع جبنة حقيقية!')
+  }
+ }
+}
+function crownAct(s,p,a){
+ if(p.stun>0||s.prep>0)return
+ const i=p.team,j=1-i,thief=s.ps[s.carriers[i]]
+ if(a==='help'&&!p.cool&&p.e>=8){p.cool=6;p.dash=.46;p.e-=8;p.call=.48}
+ if(a!=='grab'||p.nextCheck>0)return
+ if(thief&&!p.recover&&thief.inv<=0&&!thief.dash&&near(p,thief,2.47)&&clear(p,thief,.08)){
+  s.carriers[i]=-1;thief.stun=1.55;thief.dash=0;thief.vx=thief.vz=0;thief.caught++
+  p.score+=25;p.helps++;p.recover=7;p.nextCheck=.42
+  announce(s,p.name+' استعاد تاج فريقه');return
+ }
+ if(s.carriers[j]<0&&near(p,arenaBase[j],2.22)){
+  s.carriers[j]=p.id;p.inv=1.4;p.cool=0;p.score+=8;p.nextCheck=.36
+  announce(s,p.name+' خطف التاج!');return
+ }
+ tell(p,s.carriers[j]===p.id?'أوصله إلى دائرة فريقك':thief?'اقترب أكثر من حامل التاج':'اقترب من تاج الخصم')
+}
+// A low passage under each key ramp makes a direct route across this floor.
+let partyGrid
+const routes=new Map()
+function flatRoute(p,end){
+ const W=83,N=W*27,at=(x,z)=>x+41+(z+41)*W
+ const good=(x,z)=>!solid(x,z,.49)&&!boardHits(x,z,0,1.87,.46)
+ const sight=(a,b)=>{
+  const n=Math.ceil(dist(a,b)*3)
+  for(let j=1;j<=n;j++)if(!good(a.x+(b.x-a.x)*j/n,a.z+(b.z-a.z)*j/n))return false
+  return true
+ }
+ if(end.y>=1||p.y>=1)return path(p,end,.4)
+ if(dist(p,end)<9&&sight(p,end))return end
+ if(!partyGrid){
+  partyGrid=Array.from({length:N},(_,id)=>{let x=id%W-41,z=Math.floor(id/W)-41;return {id,x,z,ok:good(x,z),adj:[]}})
+  for(let o of partyGrid)if(o.ok)for(let i of [-1,1,W,-W,W-1,W+1,1-W,-W-1]){
+   const v=partyGrid[o.id+i]
+   if(v?.ok&&dist(o,v)<1.5&&sight(o,v))o.adj.push(v)
+  }
+ }
+ const snap=a=>{
+  let best=1e5,b
+  let idx=at(Math.round(a.x),Math.round(a.z))
+  for(let x=-2;x<=2;x++)for(let z=-2;z<=2;z++){
+   const v=partyGrid[idx+x+z*W]
+   if(v?.ok&&dist(a,v)<best){b=v;best=dist(a,v)}
+  }
+  return b
+ }
+ const a=snap(p),b=snap(end)
+ if(!a||!b)return end
+ if(!routes.has(b.id)){
+  if(routes.size>32)routes.delete(routes.keys().next().value)
+  let f=new Int16Array(N).fill(-1),q=[b];f[b.id]=0
+  for(let i=0;i<q.length;i++)for(let v of q[i].adj)if(f[v.id]<0){q.push(v);f[v.id]=f[q[i].id]+1}
+  routes.set(b.id,f)
+ }
+ const f=routes.get(b.id)
+ let o=a
+ for(let i=0;i<5&&f[o.id]>0;i++){
+  let next,best=1e6
+  for(let v of o.adj)if(f[v.id]>=0&&f[v.id]<f[o.id]&&dist(v,end)<best&&sight(p,v)){best=dist(v,end);next=v}
+  if(!next)break
+  o=next
+ }
+ return o===b&&sight(p,end)?end:o
+}
+function partyBot(s,p){
+ const brain=p.brain||(p.brain={pace:.9+rnd()*.14}),l=s.o.diff??2,commands=[]
+ let q,run=true
+ if(s.seek){
+  if(!p.seeker){
+   if(p.morph)return {}
+   q=brain.spot||p
+   if(s.prep<3||dist(p,q)<.75){
+    if(p.grounded&&!s.cs.some(c=>!c.done&&near(c,p,1.2))&&!s.ps.some(o=>o.morph&&!o.found&&near(o,p,1.2)))return {actions:['grab']}
+    brain.spot=q={x:cells[area(p)][0]+Math.random()*6-3,z:-27+Math.random()*9-4}
+   }
+  }else{
+   if(s.prep>0)return {}
+   // Moving mice are obvious. For motionless wedges, patrol a room and sample untested pieces.
+   let exposed=s.ps.find(v=>!v.seeker&&!v.morph&&!v.found&&dist(p,v)<12&&clear(p,v,.1))
+   if(!p.cool){commands.push('help');brain.target=null;return {actions:commands}}
+   if(exposed)brain.target=exposed
+   q=brain.target
+   if(!q||q.done||q.found||s.t>brain.until){
+    const candidates=[...s.cs.filter(c=>!c.done),...s.ps.filter(c=>!c.seeker&&!c.found)]
+    const options=candidates.map(o=>({o,cost:dist(p,o)*.32+Math.random()*8+(p.scan>0?(area(o)!==p.clue?25:0)+Math.abs(p.band-Math.floor(dist(p,o)/5))*l*2:0)})).sort((a,b)=>a.cost-b.cost)
+    brain.target=q=exposed||options[0]?.o;brain.until=s.t+10
+   }
+   if(!q)return {}
+   if(near(p,q,2.2)&&clear(p,q,.07)){
+    if(!brain.wait)brain.wait=s.t+(exposed?.4:4.4-l*.56)
+    if(s.t>=brain.wait||exposed&&dist(p,q)<1.4){
+     let list=inspectList(s,p);p.inspect=Math.max(0,list.indexOf(q));commands.push('grab')
+     brain.wait=0;brain.target=null
+    }
+    return {actions:commands}
+   }
+   brain.wait=0
+  }
+ }else{
+  const i=p.team,j=1-i,t=s.ps[s.carriers[i]],carrying=s.carriers[j]===p.id
+  let defender=p.id>=2&&p.id<4&&p.recover<4
+  q=carrying?arenaBase[i]:t&&!p.recover&&(defender||dist(p,t)<8)?t:defender?{x:arenaBase[i].x+(i?-8:8),z:-28}:arenaBase[j]
+  if(!carrying&&!p.recover&&t&&dist(t,arenaBase[i])<22&&!t.dash&&t.inv<.04&&near(p,t,2.36)&&clear(p,t,.08)){
+   if(!brain.react)brain.react=s.t+.82-l*.112+Math.random()*.51
+   if(s.t>=brain.react){commands.push('grab');brain.react=0}
+  }else brain.react=0
+  if(s.carriers[j]===-1&&near(p,arenaBase[j],2))commands.push('grab')
+  if(!p.cool&&dist(p,q)>4&&l>0&&(!defender||p.e>85)&&(!carrying||p.inv<.2))commands.push('help')
+  if(!carrying&&!defender&&s.carriers[j]>=0)q=t||arenaBase[i];if(defender&&t&&dist(p,arenaBase[i])>15+l*2)q=arenaBase[i]
+  if(dist(p,q)<.8&&q!==t)return {actions:commands}
+ }
+ if(!brain.next||s.t>brain.next){
+  brain.next=s.t+.16;brain.node=flatRoute(p,q)
+ }
+ let a=brain.node,d=dist(p,a)||1;if(d<.65)brain.next=0
+ return {x:(a.x-p.x)/d,z:(a.z-p.z)/d,run,actions:commands,rate:(.76+l*.055)*(brain.pace||1)}
+}
+function arenaStep(s,dt,inputs){
+ if(s.done)return
+ s.t+=dt;s.flash=Math.max(0,s.flash-dt)
+ let release=s.prep>0&&s.prep<=dt
+ if(s.prep>0)s.prep=Math.max(0,s.prep-dt);else s.left=Math.max(0,s.left-dt)
+ if(release){
+  announce(s,s.seek?'بدأ البحث!':'انطلقوا!')
+  if(s.seek)for(const p of s.ps)if(!p.seeker&&!p.morph)morph(s,p,true)
+ }
+ for(let p of s.ps){
+  for(const k of ['stun','inv','recover','say','cool','call','land','nextCheck','scan','dash'])p[k]=Math.max(0,p[k]-dt)
+  const frozen=arenaOut(p)||s.prep>0&&(!s.seek||p.seeker)
+  const h=!frozen&&p.bot?partyBot(s,p):inputs[p.id]||{}
+  const acts=h.actions||[];h.actions=[]
+  if(frozen){p.walk=p.vx=p.vz=0;continue}
+  for(const a of acts){
+   if(a==='jump'&&p.grounded&&!p.morph&&!p.stun&&p.e>5){p.vy=9.65;p.grounded=false;p.e-=5;p.lastJump=s.t}
+   else if(s.seek)hideAct(s,p,a);else crownAct(s,p,a)
+  }
+  if(p.morph||arenaOut(p)){p.walk=0;continue}
+  let x=h.x||0,z=h.z||0,n=Math.hypot(x,z),go=n>.05&&!p.stun
+  const running=go&&h.run&&p.e>3
+  if(n>1){x/=n;z/=n}
+  const carrying=s.carriers.includes(p.id)
+  p.hide=!!h.hide&&p.grounded&&!carrying||ceiling(p.x,p.z,.4)-p.y>0&&ceiling(p.x,p.z,.4)-p.y<1.86
+  let speed=(!go?0:p.dash?13.3:p.hide?2:running?7.9:5.25)*(h.rate||1)*(carrying?1.065:1)
+  p.e=clamp(p.e+dt*(running?-6.5:go?3:14),0,100)
+  if(go)p.a=Math.atan2(x,z)
+  const b=1-Math.exp(-dt*18),ox=p.x,oz=p.z
+  p.vx+=(x*speed-p.vx)*b;p.vz+=(z*speed-p.vz)*b
+  shove(p,p.vx*dt,p.vz*dt,.4);vertical(p,dt)
+  for(const v of s.ps)if(v!==p&&!arenaOut(v)&&!v.morph&&near(v,p,.73)){
+   if(p.bot&&go&&Math.abs(x)>.4)shove(p,0,Math.sign(x)*dt*3.1,.4)
+   separation(p,v,.73)
+  }
+  if(s.seek)for(const c of s.cs)if(!c.done&&near(p,c,1.1))separation(p,c,.93)
+  if(s.seek)for(const v of s.ps)if(v!==p&&v.morph&&!v.found&&near(p,v,1.1))separation(p,v,.93)
+  p.z=clamp(p.z,-41.38,-14.62)
+  p.walk=Math.hypot(p.x-ox,p.z-oz)/dt;p.trail+=dt*p.walk
+  if(!s.seek&&carrying&&near(p,arenaBase[p.team],2.25)){
+   s.goals[p.team]++;s.carriers[1-p.team]=-1;p.count++;p.score+=80
+   announce(s,p.name+' أوصل التاج!')
+   if(s.goals[p.team]>=2){s.done=true;s.winner=p.team;break}
+  }
+ }
+ if(s.seek){
+  if(s.ps.every(p=>p.seeker||p.found)){s.winner=0;s.done=true}
+  else if(!s.left||!s.ps.some(p=>p.seeker&&p.tries>0)){s.winner=1;s.done=true}
+ }else if(!s.left){s.winner=s.goals[0]===s.goals[1]?-1:+(s.goals[1]>s.goals[0]);s.done=true}
+ if(s.done)for(const p of s.ps){if(p.team===s.winner)p.score+=50;if(s.seek&&!p.seeker&&!p.found)p.score+=35}
+}
+
 function step(s,dt,inputs){
+ if(s.o.mode>=8)return arenaStep(s,dt,inputs)
  if(s.done)return;s.t+=dt;s.say-=dt
  if(s.left>=0)s.left=Math.max(0,s.left-dt)
  s.evTime-=dt;if(s.t>18&&s.evTime< -18){s.event=1+Math.floor(Math.random()*4);s.evTime=9}
@@ -1000,7 +1332,7 @@ function step(s,dt,inputs){
  }
  if(s.left===0||s.o.mode!=7&&(([1,5].includes(s.o.mode)?s.cs[0].done:s.moved===s.cs.length)||s.o.mode==4&&s.ps.some(p=>p.count>=5)))s.done=true
 }
-return {vault,capacity,atVault,keyCount,breeds,surfaces,ground,cameraBlock,quests,names,rooms,modes,kinds,cells,home,dist,clamp,area,blocks,haz,keys,decks,floor,solid,create,step,act,near,holders,nearest,locked}
+return {inspectList,arenaBase,arenaOut,vault,capacity,atVault,keyCount,breeds,surfaces,ground,cameraBlock,quests,names,rooms,modes,kinds,cells,home,dist,clamp,area,blocks,haz,keys,decks,floor,solid,create,step,act,near,holders,nearest,locked}
 })()
 if(typeof module!='undefined')module.exports=House
 
@@ -1021,7 +1353,7 @@ if(typeof module!='undefined')module.exports=House
 // The authoritative simulation runs in the host's own page.
 // Only the handshake needs a rendezvous service. No game server or installation.
 const DirectRoom=(()=>{
- const prefix='cc-pantry-43-',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+ const prefix='cc-pantry-44-',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
  const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('')
  const strip=s=>String(s||'').replace(/[<>&"'\u0000-\u001f\u202a-\u202e]/g,'').trim().slice(0,14)||'ضيف'
  const num=(v,max)=>Math.min(max,Math.max(0,Number(v)|0))
@@ -1247,7 +1579,7 @@ const DirectRoom=(()=>{
   }catch{}
   if(!gl){fail();no(Error('WebGL'));return}
   let js=document.createElement('script')
-  js.src='./game-59134d233d.js'
+  js.src='./game-996f18a755.js'
   js.onerror=()=>{ui.innerHTML='<div class="panel center card"><h2>لم يكتمل تحميل اللعبة</h2><button onclick="location.reload()">إعادة المحاولة</button></div>';no(Error('load'))}
   js.onload=()=>{if(!window.gameReady){fail();no(Error('init'))}else ok()}
   document.body.appendChild(js)
