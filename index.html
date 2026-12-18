@@ -331,6 +331,13 @@ html.light #world{filter:none}
  #hud.party #status:not(:empty){font-size:13px;top:20%}
 }
 #hud.party #labels span{max-width:115px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#penalty{position:absolute;top:32%;left:50%;transform:translateX(-50%);background:#311b1aed;border:1px solid #ffae64;color:#ffd79a;border-radius:16px;padding:10px 18px 14px;box-shadow:0 6px 22px #080d2085;overflow:hidden;white-space:nowrap;font:700 clamp(13px,2.15vw,18px) main;pointer-events:none;z-index:4}
+#penalty.water{background:#08263ff2;color:#a5f1ff;border-color:#6cdbed}
+#penalty i{position:absolute;bottom:0;left:0;height:5px;width:100%;background:currentColor;transform-origin:right}
+#hud:has(#penalty:not([hidden])) :is(#hint,#status,#locality,#credit){visibility:hidden}
+#hud #nav #returnBtn{color:#ffcf7d}
+@media(max-width:795px){#hud #nav{gap:3px}#hud #nav button{min-width:31px;padding:5px}#hud #nav button span{display:none}}
+@media(max-width:515px){#hud #nav #returnBtn{position:absolute;top:43px;left:0}}
 </style><script>
 const AppShell=(()=>{
  const local=!/^https?:$/.test(location.protocol),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
@@ -363,7 +370,7 @@ const AppShell=(()=>{
   document.getElementById('tryInstall').hidden=!promptEvent||kind!=='setup'
   if(!box.open)box.showModal()
  }
- const revision='996f18a755',prefix='cc-check:'+location.pathname.replace(/index\.html$/,'')
+ const revision='a7eeed1958',prefix='cc-check:'+location.pathname.replace(/index\.html$/,'')
  let verified=false,testing=false,needsCheck=false
  function saved(){try{return localStorage.getItem(prefix)}catch{return null}}
  function record(v){try{localStorage.setItem(prefix,v)}catch{}}
@@ -568,7 +575,7 @@ const AppShell=(()=>{
 <div id="pulseFlash" hidden></div><div id="chase" hidden></div>
 <div id="threat" hidden><svg viewBox="0 0 64 28"><path fill="currentColor" stroke="#471522" stroke-width="3" d="M4 23Q32 6 60 23L32 3Z"/></svg></div>
 <div id="pull" hidden><b id="tugName"></b><div><i id="strain"></i></div></div>
-<div id="credit" hidden></div><div id="locality" hidden></div><button id="capture" hidden></button><div id="me" class="glass"><div id="score"></div><div id="vaultBadge"></div><div id="bar"><i></i></div></div><div id="fps" hidden></div><div id="clock" class="glass"></div><div id="nav"><button id="pause" aria-label="استراحة">Ⅱ</button><button aria-label="خريطة" id="mapBtn">خريطة</button><button aria-label="الترتيب" id="rankBtn">الترتيب</button></div><div id="status"></div><div id="labels"></div><div id="hint" class="glass"></div></div>
+<div id="penalty" hidden><strong></strong><i></i></div><div id="credit" hidden></div><div id="locality" hidden></div><button id="capture" hidden></button><div id="me" class="glass"><div id="score"></div><div id="vaultBadge"></div><div id="bar"><i></i></div></div><div id="fps" hidden></div><div id="clock" class="glass"></div><div id="nav"><button id="returnBtn" aria-label="الرجوع للبداية" title="الرجوع للبداية"></button><button id="pause" aria-label="استراحة">Ⅱ</button><button aria-label="خريطة" id="mapBtn">خريطة</button><button aria-label="الترتيب" id="rankBtn">الترتيب</button></div><div id="status"></div><div id="labels"></div><div id="hint" class="glass"></div></div>
 <div id="touch" hidden><div id="pad"><div id="stick"></div></div><button data-act="eat" hidden>أكل</button><button data-act="rope" hidden>حبل</button><button id="grab" data-act="grab">إمساك</button><button style="right:calc(4% + 86px);bottom:9%" data-act="jump">اقفز</button><button style="right:4%;bottom:calc(10% + 84px)" data-act="help">نداء</button><button style="right:calc(4% + 68px);bottom:calc(10% + 66px)" data-act="cart">عربة</button><button style="left:5%;bottom:calc(9% + 130px)" data-act="run">ركض</button><button style="left:calc(5% + 66px);bottom:calc(9% + 130px)" data-act="hide">تخفٍّ</button><button style="right:calc(4% + 137px);bottom:calc(9% + 48px)" data-act="trap">موز</button></div>
 <div id="ui"><div class="panel center card">تجهيز الحارة…</div></div><div id="toast"></div>
 <script>
@@ -605,12 +612,12 @@ for(let [i,[x,z]] of cells.entries()){
  prop(-9,-11,8,5,12,['fridge','cabinet','book','toy','shelf','washer','clock','pipe','shelf'][i])
  prop(9,-11.5,8,4,10,['cabinet','book','cabinet','book','shelf','pipe','shelf','shelf','book'][i])
  prop(10,10,6,5,5,['tin','tin','sofa','toy','tin','washer','toy','pipe','toy'][i])
- prop(-10,10,6,5,4,['book','sofa','sofa','toy','shelf','tin','book','tin','shelf'][i])
+ prop(-10,10.92,6,4.68,4,['book','sofa','sofa','toy','shelf','tin','book','tin','shelf'][i])
  prop(7,-4,1.15,1.15,8,'leg');prop(11,-4,1.15,1.15,8,'leg')
  prop(7,3,1.15,1.15,8,'leg');prop(11,3,1.15,1.15,8,'leg')
  prop(-4.6,2.5,2,2,2.7,'mug')
  decks.push({x:x-9,z:z-4,i})
- haz.push({x:x+3.8,z:z-5,r:2,type:i%3},{x:x-4.8,z:z+1,r:1.65,type:(i+1)%3})
+ haz.push({x:x+(i===5?4.45:3.8),z:z-5,r:i===5?1.72:2,type:i%3},{x:x-4.8,z:z+1,r:1.65,type:(i+1)%3})
  keys.push({x:x-9,z:z-4,y:3,i})
 }
 function floor(x,z){let i=area({x,z}),d=decks[i];if(!d||Math.abs(x-d.x)>2.5)return 0;let a=z-d.z;return a>=-3&&a<=10?clamp((10-a)*3/7,0,3):0}
@@ -661,29 +668,53 @@ function hits(b,x,z,r){
  return Math.max(0,u-b.w*.5)**2+Math.max(0,v-b.d*.5)**2<r*r+1e-9
 }
 function solid(x,z,r,list=blocks){for(let b of list)if(hits(b,x,z,r))return b;return null}
-// A deck has solid sides. The inclined board has two distinct surfaces.
-function ceiling(x,z,r=0){
+// Use the same footprint for support, edge contact and headroom.
+function lip(x,z,r){
  const d=decks[area({x,z})]
- if(!d||Math.abs(x-d.x)>2.5+r)return Infinity
- const v=z-d.z
- if(v<=3||v>=10)return Infinity
- return Math.max(0,(10-v-r*.56)*3/7-.174)
+ if(!d)return 0
+ const u=Math.max(0,Math.abs(x-d.x)-2.5),v=z-d.z
+ if(u>r||v>=10||v< -3-r||v< -3&&u*u+(v+3)**2>r*r)return 0
+ return Math.min(3,(10-v)*3/7)
+}
+function ceiling(x,z,r=0){
+ const h=lip(x,z,r)
+ return h>0&&h<3?Math.max(.001,h-.174-r*.24):Infinity
 }
 function support(x,z,y,r=0){
- const h=floor(x,z)
- if(h<=0)return 0
- if(h<3&&y<h-.15)return 0
- return h
+ const h=lip(x,z,r)
+ return y+.15>=h?h:0
 }
 function boardHits(x,z,feet,height,r){
- const d=decks[area({x,z})]
- if(!d||Math.abs(x-d.x)>=2.5+r)return false
- const v=z-d.z
- if(v>=-3-r&&v<=3+r)return feet<Math.min(3,(10-v)*3/7)-.15
- if(v<=3||v>=10)return false
- const h=(10-v)*3/7
- if(feet>=h-.15)return false
- return feet+height>ceiling(x,z,r)+.001
+ const h=lip(x,z,r)
+ if(h<=feet+.15)return false
+ const d=decks[area({x,z})],v=z-d.z
+ if(v<=3+r&&Math.max(0,Math.abs(x-d.x)-2.5)**2+Math.max(0,v-3)**2<=r*r)return true
+ return feet+height>h-.174-r*.24+.001
+}
+function bodyHeight(p){return p.mass?p.r+(p.cart?.45:0):p.breed!=null?3.1:p.hide?1.25:1.86}
+function inWall(x,z,y,r,h){
+ if(boardHits(x,z,y,h,r))return true
+ for(let b of nearby[area({x,z})]||geometry)
+  if(b.h>y+.095&&y+h>(b.base||0)+.001&&hits(b,x,z,r))return true
+ return false
+}
+// Recover invalid saved positions and deep intersections without jumping to the top of the board.
+function unclip(o,r){
+ let h=bodyHeight(o)
+ if(!inWall(o.x,o.z,o.y,r,h))return
+ if(o.breed==null&&!o.mass&&!inWall(o.x,o.z,o.y,r,1.25)){o.hide=true;return}
+ const level=lip(o.x,o.z,r)
+ if(level>o.y&&level-o.y<.28&&!inWall(o.x,o.z,level,r,h)){
+  o.surface=o.y=level;o.vy=0;return
+ }
+ const limit=o.breed!=null?6:4
+ for(let radius=.095;radius<=limit;radius+=.105){
+  for(let i=0;i<24;i++){
+   const a=i*Math.PI/12,x=o.x+radius*Math.cos(a),z=o.z+radius*Math.sin(a),y=ground(x,z,o.y,r)
+   if(area({x,z})<0||inWall(x,z,y,r,h)||risk(x,z,.1)||Math.abs(y-o.y)>1.7&&radius<1.05)continue
+   o.x=x;o.z=z;o.surface=o.y=y;o.vx=o.vz=o.vy=0;o.grounded=true;o.next=0;return
+  }
+ }
 }
 function cameraBlock(x,y,z,r){
  for(let b of nearby[area({x,z})]||geometry)if(y+r>(b.base||0)&&y-r<b.h&&hits(b,x,z,r))return true
@@ -735,7 +766,7 @@ function separation(p,q,r){
  if(dot<0){p.vx-=ux*dot;p.vz-=uz*dot}
 }
 function dynamic(s,p){
- for(let q of s.ps)if(q!==p&&Math.abs(q.y-p.y)<1.48&&dist(p,q)<.79)separation(p,q,.79)
+ for(let q of s.ps)if(q!==p&&!q.penalty&&Math.abs(q.y-p.y)<1.48&&dist(p,q)<.79)separation(p,q,.79)
  for(let c of s.cs)if(!c.done&&c.size>0&&c.y<p.y+1.42&&p.y<c.y+c.r*.92+(c.cart?.42:0)&&dist(c,p)<c.r+.41){
   if(c.size<3&&s.ps.some(a=>a.hold===c.id))continue
   separation(p,c,c.r+.39)
@@ -746,40 +777,157 @@ function dynamic(s,p){
  }
 }
 function clear(p,q,r=.49){if(r===.08&&Math.min(q.y,p.y)>1.66)return true;let n=Math.ceil(dist(p,q)*2.2);for(let j=1;j<n;j++)if(solid(p.x+(q.x-p.x)*j/n,p.z+(q.z-p.z)*j/n,r))return false;return true}
-const fields=new Map(),nav=new Map(),N=85,L=N*N
+function waypoint(x,z){
+ const d=decks[area({x,z})]
+ if(d){
+  if(x===d.x-4)x+=.38
+  if(z===d.z+11&&x<d.x+5)z+=.27
+ }
+ return {x,z}
+}
+// The second layer consists of the walkable strip below each inclined board.
+const fields=new Map(),nav=new Map(),N=85,L=N*N,under=L+9*5
+const routesData={"0.46":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWl5eXl5eXl4UAAAAAAAAAAAAAAAAAAAAAAAAAFpeXl5eXl5eFAAAAAAAAAAAAAAAAAAAAAAAAEgUAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAJ6Xl5eXl5eXjQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7/////////vQAAAAAAAAAAAAAAAAAAAAAAAFbf/////////70AAAAAAAAAAAAAABaHAwMDAwMTF9//////////v7eXl5eXl5eXhQAAAAAAAAAAAADe/////////7+3l5eXl5eXl4UAFAAAAAAAAABe//////////+/t5eXl5eXl5eFAABerQAAAAAAAH7//////////////////////60AFoUWl5eXhQBW3/////////////////////+tAB6lFAAAAIQAXv//////////////////////rQAAXq0AAAAAAADe/////+/re3///+/7f//v+3+tAF6tXv///60A3v/////v62t7f//v+3//7/t/rQBerR63l9eNAN7/////////////7/t//+/7f60AAF6tAAAAAABW3//////tAAB+/+/pAHpv6QB6LQBerV7///+tVt//////7QAAAH7v6QB6b+kAei0AXq1e////rVbf////////////7+kAem/pAHotAABerRaXl5eFXv//////rQAAXv/9AAAA/AAAALwA3q1e////rV7//////60AAABe/QAAAPwAAAC8AN6tXv///61e//////////////0AAAD8AAAArAAAXq1e////rV7//////70AAN7/v7UA1p+1ANaf99+tXv///61e//////+9AAAA3r+1ANaftQDWn/ffrV7///+tXv////////////+/tQDWn7UA1o0AAF6tXv///61e//////+/t9ff//+/99//v/ff////rV7///+tXv//////v7eX19//v/ff/7/33////61e////rV7//////////////7/33/+/99+tAABerV7///+tXv///////////////////////////61e////rV7///////////////////////////+tXv///61e////////////////////////rQAAXq1e////rV7///////////////////////////+tXv///61e////////////////////////////rV7///+tXv///////////////////////60AAF6tXv///61Ka3t////////////v+3//7/t/////rV7///+tSmt7f///////////7/t//+/7f////61e////rUpra2tre3///////+/7f//v+3+tAABerV7///+tAAAAfv/////////v6QB6b+kAen///61e////rQAAAH7/////////7+kAem/pAHp///+tXv///60AAAAAAAB+/////+/pAHpv6QB6LQAAXq1e////rQAAAN7//////+9reQAAAPwAAADu+3+tXv///60AAADe///////va3kAAAD8AAAA7vt/rV7///+tAAAAAAAAXv//72t5AAAA/AAAAKwAAF6tXv///60Wl9ff//////+tAAAgAEILIQBCSQB+rV7///+tFpfX3///////rQAAIABCCyEAQkkAfq1e////rRaXlQAAAN7//60AACAAQgshAEIJAABerd7///+9Xv//////////rQAAAAAAAAAAAAAAXq3e////vV7//////////60AAAAAAAAAAAAAAF6t3v///71e/7+3l9ff//+tAAAAAAAAAAAAAAAAXv/f////v////////////60AAAAAAAAAAAAAAF7/3////7////////////+tAAAAAAAAAAAAAABe/9////+/////////////rQAAAAAAAAAAAAAAAF7///////////////////+9AAAAAAAAAAAAAABe////////////////////vQAAAAAAAAAAAAAAXu/ra3t//////////////70AAAAAAAAAAAAAAABKa2tra2trf///////////v7eXhQAAAAAAAAAASmtra2tra3///////////7+3l4UAAAAAAAAAAEppAAAAen////////////+/t5eHgQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAB6f///////////////7QAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAH7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+9AAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAA3v//////////////r6EAAAAAAIQAAAAAAAAAAABKa3t////////v62srAwMDAwMDAQAAAAAAAAAASmt7f///////7+trKwMDAwMDAwEAAAAAAAAAQktre3///////+/ra2kAAAAAAEIJAAAAAAAAAAAAAAAA/v///////QAAAAAAAAAAAAAAAAAAAAAAAAAAAP7///////0AAAAAAAAAAAAAAAAAAAAAAAAAAAD+///////9AAAAAAAAAAAAAAAAAAAAAAAAAAAAVt///////7+lAAAAAAAAAAAAAAAAAAAAAAAAAFbf//////+/pQAAAAAAAAAAAAAAAAAAAAAAAABW3///////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////vQAAAAAAAAAAAAAAAAAAAAAAAABe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+/tQAAAAAAAACEAAAAAAAAAAAAAADe/////////7+3l5eXl5eXl4UAFocDAwMDAxMX3/////////+/t5eXl5eXl5eFABaHAwMDAwMTF9/v62tra3t//7+1AAAAAADWjQAAFoUWl5eXhQBW3/////////////////////+tAF6tFpeXl4UAfv//////////////////////rQBerRaXl5eFAH7/7QAAAAAAfv//v7eXl5fX360AAF6tXv///60A3u/re3/////////v+3//7/t/rQBerV7///+tAN7/////////////7/t//+/7f60AXq1e////rQDe/60AAAAAAF7//+/7f//v+3+tAABerV7///+tVt/tAAB+///////v6QB6b+kAei0AXq1e////rVbf////////////7+kAem/pAHotAF6tXv///61W3/+tAAAAAABe/+/pAHpv6QB6LQAAXq1e////rV7/rQAAXv///////QAAAPwAAAC8AN6tXv///61e//////////////0AAAD8AAAAvADerV7///+tXv//rQAAAAAAXv/9AAAA/AAAAKwAAF6tXv///61e/70AAN7//////7+1ANaftQDWn/ffrV7///+tXv////////////+/tQDWn7UA1p/3361e////rV7//70AAAAAAN7/v7UA1p+1ANaNAABerV7///+tXv+/t9ff////////v/ff/7/33////61e////rV7//////////////7/33/+/99////+tXv///61e//+/t5eXl9ff//+/99//v/ffrQAAXq1e////rV7///////////////////////////+tXv///61e////////////////////////////rV7///+tXv///////////////////////60AAF6tXv///61e////////////////////////////rV7///+tXv///////////////////////////61e////rV7///////////////////////+tAABerV7///+tSmt7f///////////7/t//+/7f////61e////rUpre3/////v62t7f+/7f//v+3////+tXv///61Ka3t////////////v+3//7/t/rQAAXq1e////rQAAAH7/////////7+kAem/pAHp///+tXv///60AAAB+////7QAAAG7pAHpv6QB6f///rV7///+tAAAAfv/////////v6QB6b+kAei0AAF6tXv///60AAADe///////va3kAAAD8AAAA7vt/rV7///+tAAAA3v///60AAABYAAAA/AAAAO77f61e////rQAAAN7//+/ra2treQAAAPwAAACsAABerV7///+tFpfX3///////rQAAIABCCyEAQkkAfq1e////rRaX19////+9AAAAACAAQgshAEJJAH6tXv///60Wl9ff///tAAAAAAAgAEILIQBCCQAAXq3e////vV7//////////60AAAAAAAAAAAAAAF6t3v///71e////////v7eFAAAAAAAAAAAAAABerd7///+9Xv//////rQAAAAAAAAAAAAAAAAAAAF7/3////7////////////+tAAAAAAAAAAAAAABe/9////+/////////////rQAAAAAAAAAAAAAAXv/f////v////////70AAAAAAAAAAAAAAAAAAABe////////////////////vQAAAAAAAAAAAAAAXv///////////////////70AAAAAAAAAAAAAAF7v62t7f/////////+/t5eVAAAAAAAAAAAAAAAASmtra2tra3///////////7+3l4UAAAAAAAAAAEpra2tra2t///////////+/t5eFAAAAAAAAAABKaQAAAHp/////////////v7eXhQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAen///////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAB+//////////////+tAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAN7//////////////60AAAAAAAAAAAAAAAAAAAAASmt7f///////7+trKwMDAwMDAwEAAAAAAAAAAEpre3///////+/raysDAwMDAwMBAAAAAAAAAEJLa3t////////v62srAwMDAwMDAQAAAAAAAAAAAAAAAP7///////0AAAAAAAAAAAAAAAAAAAAAAAAAAAD+///////9AAAAAAAAAAAAAAAAAAAAAAAAAAAA/v///////QAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf//////+/pQAAAAAAAAAAAAAAAAAAAAAAAABW3///////v6UAAAAAAAAAAAAAAAAAAAAAAAAAVt///////7+lAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7/////////vQAAAAAAAAAAAAAAAAAAAAAAAAAA3v////////+/t5eXl5eXl5eFABaHAwMDAwMTF9//////////v7eXl5eXl5eXhQAAAAAAAAAAAADe/////////7+3l5eXl5eXl4UAABaFFpeXl4UAVt//////////////////////rQBerRaXl4cBAH7//////////////////////60AFoUWl5eXhQBW3/////////////////////+tAABerV7///+tAN7/////////////7/t//+/7f60AXq1e//+tAADe7+tre3///////+/7f//v+3+tAF6tXv///60A3v/////////////v+3//7/t/rQAAXq1e////rVbf////////////7+kAem/pAHotAF6tXv//vQBW3+0AAAB+/////+/pAHpv6QB6LQBerV7///+tVt/////////////v6QB6b+kAei0AAF6tXv///61e//////////////0AAAD8AAAAvADerV7//7+lXv+tAAAAXv/////9AAAA/AAAALwA3q1e////rV7//////////////QAAAPwAAACsAABerV7///+tXv////////////+/tQBCCyEA1p/3361e////rV7/vQAAAN7/////v7UA1p+1ANaf99+tXv///61e/////////////7+1ANaftQDWjQAAXq1e////rV7//////////////6+hAAAAUl////+tXv///61e/7+3l9ff//////+/99//v/ff////rV7///+tXv//////////////v/ff/7/3360AAF6tXv///61e///////////////tAAAAAAB+////rV7///+tXv///////////////////////////61e////rV7///////////////////////+tAABerV7///+tXv//////7+tre3//vQAAAAAA3v///61e////rV7///////////////////////////+tXv///61e////////////////////////rQAAXq1e////rUpre3///+0AAAB+/6+hAAAAUl////+tXv///61Ka3t////////////v+3//7/t/////rV7///+tSmt7f///////////7/t//+/7f60AAF6tXv///60AAAB+//+tAAAAXu/pABIHgQB6f///rV7///+tAAAAfv/////////v6QB6b+kAen///61e////rQAAAH7/////////7+kAem/pAHotAABerV7///+tAAAA3v//vQAAAEp5AAAA/AAAAO77f61e////rQAAAN7//////+9reQAAAPwAAADu+3+tXv///60AAADe////7+tra3kAAAD8AAAArAAAXq1e////rRaX19///7+3l4UAACAAQgshAEJJAH6tXv///60Wl9ff//////+tAAAgAEILIQBCSQB+rV7///+tFpfX3////+0AAAAAIABCCyEAQgkAAF6t3v///71e//////////+tAAAAAAAAAAAAAABerd7///+9Xv//////////rQAAAAAAAAAAAAAAXq3e////vV7///////+tAAAAAAAAAAAAAAAAAABe/9////+/////////////rQAAAAAAAAAAAAAAXv/f////v////////////60AAAAAAAAAAAAAAF7/3////7//////////vQAAAAAAAAAAAAAAAAAAXv///////////////////70AAAAAAAAAAAAAAF7///////////////////+9AAAAAAAAAAAAAABe/////////////////7+3lQAAAAAAAAAAAAAAAEpra2tra2t///////////+/t5eHgQAAAAAAAABKa2tra2tra2tre3/////vqyMDAwEAAAAAAAAASmtra2tra3///////////7+3l4UAAAAAAAAAAAAAAAAAAAAAXv//////////////7QAAAAAAAAAAAAAAAAAAAAAAAAB6f//v6QAAAAAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAAAAAAGpraQAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABe//////////////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////v7UAAAAAAIQAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAACEAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAEpra2tra2tra2tra2srIQAAAEIJAAAAAAAAAAAAAAAAAAAAAAAAAAAACiEAAABCCQAAAAAAAAAASmtra2tra2tra2trKwMDAwMDAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","0.86":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFpeXl5eXl5eFAAAAAAAAAAAAAAAAAAAAAAAAABaXl5eXl5eXhQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAhAAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAACet5eXl5eX140AAAAAAAAAAAAAAAAAAAAAAAAAAN7/////////v5eXl5eXl5eFAAAAAAAAAAAAAABe/////////7+Xl5eXl5eXhQAAAAAAAAAAAABW3/////////+/l5eXl5eXl4UAAAAEAAAAAAAAAFbf////////////////////rQAABAAWl5eXhQAW3////////////////////60AAAQAAAAAAAAAXv////////////////////+tAAAADAAAAAAAAABe/////+/re3//7+tre2/raykAAAwAXv///60AXv/////v62t7f+/ra3tv62spAAAMABaXl5eFAF7////////////v62t7b+trKQAAAAwAAAAAAAAAXv/////tAAB+/+0AAABsAAAAAAAMAF7///+tAF7/////7QAAAH7tAAAAbAAAAAAADABe////rQBe////////////7QAAAGwAAAAAAAAMABaXl5eFAF7/////rQAAXv+tAAAADAAAAAAADABe////rQBe/////60AAABerQAAAAwAAAAAAAwAXv///60AXv///////////60AAAAMAAAAAAAADABe////rQBe/////70AAN7/vQAAAJwAAACWl40AXv///60AXv////+9AAAA3r0AAACcAAAAlpeNAF7///+tAF7///////////+9AAAAnAAAAAAAAAwAXv///60AXv////+/t9ff/7+3l9eft5fX3/+tAF7///+tAF7/////v7eX19+/t5fXn7eX19//rQBe////rQBe////////////v7eX15+3l4UAAAAcAF7///+tAN7/////////////////////////vQBe////rQDe/////////////////////////70AXv///60A3v////////////////////+tAAAADqFe////rUJLe3///////////////////////6+hXv///61CS3t///////////////////////+voV7///+tQkt7f///////////////////rQAAAEwAXv//76kAAAB6f////////+/ra3tv62t7f//tAF7//++pAAAAen/////////v62t7b+tre3//7QBe///vqQAAAGpre3//////7+tre2/raykAAAAMAF7//+0AAAAAAH7/////7+tpAAAAbAAAAH7/rQBe///tAAAAAAB+/////+/raQAAAGwAAAB+/60AXv//7QAAAAAAAAB+///v62kAAABsAAAAAAAADABe//+9AAAAAADe////7+kAAAAAAAgAAABKay0AXv//vQAAAAAA3v///+/pAAAAAAAIAAAASmstAF7//70AAAAAAAAAXv/v6QAAAAAACAAAAAAAAAwAXv//v6UAAADW3/////0AAAAAAAAAAAAAAAAMAF7//7+lAAAA1t/////9AAAAAAAAAAAAAAAADABe//+/pQAAAAAAAN7//QAAAAAAAAAAAAAAAAAMAN7///+9AJbX3/////+/pQAAAAAAAAAAAAAADADe////vQCW19//////v6UAAAAAAAAAAAAAAAwA3v///70AlpeXl9ff/7+lAAAAAAAAAAAAAAAAHtff////v/ff/////////60AAAAAAAAAAAAAAB7X3////7/33/////////+tAAAAAAAAAAAAAAAex8tre3+/99//////////rQAAAAAAAAAAAAAAAEpra2tra3t///////////+tAAAAAAAAAAAAAABKa2tra2t7f///////////rQAAAAAAAAAAAAAATukAAAB6f////////////60AAAAAAAAAAAAAAAAAAAAAAAAAfv//////////vQAAAAAAAAAAAAAAAAAAAAAAAH7//////////70AAAAAAAAAAAAAAEgAAAAAAHp///////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7//////////7+3l4UAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAAAAAAAAAAfv//////////v7eXhQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAEpre3///////+/raykAAAAAAAAAAAAAAAAAAABKa3t////////v62spAAAAAAAAAAAAAAAAAAAASmt7f///////7+trKQAAAAAAAAAAAAAAAAAAAAAAAAB+///////tAAAAAAAAAAAAAAAAAAAAAAAAAAAAfv//////7QAAAAAAAAAAAAAAAAAAAAAAAAAAAH7//////+0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf//////+/pQAAAAAAAAAAAAAAAAAAAAAAAABW3///////v6UAAAAAAAAAAAAAAAAAAAAAAAAAVt///////7+lAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAABe/////////7+Xl5eXl5eXhQAAAAAAAAAAAAAA3v////////+/l5eXl5eXl4UAAAAAAAAAAAAAAN7v62tra3t/v7UAAAAAAAAAAAAABAAWl5eXhQAW3////////////////////60AAAQAFpeXl4UAVt////////////////////+tAAAEABaXl5eFAFbf7QAAAAAAfv+/t5UAAACWhQAAAAwAXv///60AXu/re3///////+/ra3tv62spAAAMAF7///+tAF7////////////v62t7b+trKQAADABe////rQBe/60AAAAAAF7/7+srMwfDSykAAAAMAF7///+tAF7tAAB+///////tAAAAbAAAAAAADABe////rQBe////////////7QAAAGwAAAAAAAwAXv///60AXv+tAAAAAABe/+0AAABsAAAAAAAADABe////rQBerQAAXv//////rQAAAAwAAAAAAAwAXv///60AXv///////////60AAAAMAAAAAAAMAF7///+tAF7/rQAAAAAAXv+tAAAADAAAAAAAAAwAXv///60AXr0AAN7//////70AAACcAAAAlpeNAF7///+tAF7///////////+9AAAAnAAAAJaXjQBe////rQBe/70AAAAAAN7/vQAAAJwAAAAAAAAMAF7///+tAF6/t9ff//////+/t5fXn7eX19//rQBe////rQBe////////////v7eX15+3l9ff/60AXv///60AXv+/t5eXl9ff/7+3l9eft5eFAAAAHABe////rQDe/////////////////////////70AXv///60A3v////////////////////////+9AF7///+tAN7/////////////////////rQAAAA6hXv///61CS3t///////////////////////+voV7///+tQkt7f///////////////////////r6Fe////rUJLe3///////////////////60AAABMAF7//++pAAAAen/////////v62t7b+tre3//7QBe///vqQAAAHp////v62t7b+tre2/ra3t//+0AXv//76kAAAB6f////////+/ra3tv62spAAAADABe///tAAAAAAB+/////+/raQAAAGwAAAB+/60AXv//7QAAAAAAfv//7QAAAGgAAABsAAAAfv+tAF7//+0AAAAAAH7/////7+tpAAAAbAAAAAAAAAwAXv//vQAAAAAA3v///+/pAAAAAAAIAAAASmstAF7//70AAAAAAN7//60AAAAAAAAACAAAAEprLQBe//+9AAAAAADe/+/ra2kAAAAAAAgAAAAAAAAMAF7//7+lAAAA1t/////9AAAAAAAAAAAAAAAADABe//+/pQAAANbf//+9AAAAAAAAAAAAAAAAAAwAXv//v6UAAADW3//tAAAAAAAAAAAAAAAAAAAADADe////vQCW19//////v6UAAAAAAAAAAAAAAAwA3v///70Altff////v7eFAAAAAAAAAAAAAAAMAN7///+9AJbX3///rQAAAAAAAAAAAAAAAAAAAB7X3////7/33/////////+tAAAAAAAAAAAAAAAe19////+/99//////////rQAAAAAAAAAAAAAAHsfLa3t/v/ff/////70AAAAAAAAAAAAAAAAAAABKa2tra2t7f///////////rQAAAAAAAAAAAAAASmtra2tre3///////////60AAAAAAAAAAAAAAE7pAAAAen////////+/t5eFAAAAAAAAAAAAAAAAAAAAAAAAAH7//////////70AAAAAAAAAAAAAAAAAAAAAAAB+//////////+9AAAAAAAAAAAAAABIAAAAAAB6f///////////vQAAAAAAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAAAAAAAAAAXv//////////v7eXhQAAAAAAAAAAAAAAAAAAAH7//////////7+3l4UAAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABKa3t////////v62spAAAAAAAAAAAAAAAAAAAASmt7f///////7+trKQAAAAAAAAAAAAAAAAAAAEpre3///////+/raykAAAAAAAAAAAAAAAAAAAAAAAAAfv//////7QAAAAAAAAAAAAAAAAAAAAAAAAAAAH7//////+0AAAAAAAAAAAAAAAAAAAAAAAAAAAB+///////tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAABW3///////v6UAAAAAAAAAAAAAAAAAAAAAAAAAVt///////7+lAAAAAAAAAAAAAAAAAAAAAAAAAFbf//////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+/l5eXl5eXl4UAAAAAAAAAAAAAAN7/////////v5eXl5eXl5eFAAAAAAAAAAAAAABe/////////7+Xl5eXl5eXhQAAAAQAFpeXl4UAFt////////////////////+tAAAEABaXh4EAAFbf////////////////////rQAABAAWl5eXhQAW3////////////////////60AAAAMAF7///+tAF7////////////v62t7b+trKQAADABe//0AAABe7+tre3//////7+tre2/raykAAAwAXv///60AXv///////////+/ra3tv62spAAAADABe////rQBe////////////7QAAAGwAAAAAAAwAXv+/tQAAXu0AAAB+/////+0AAABsAAAAAAAMAF7///+tAF7////////////tAAAAbAAAAAAAAAwAXv///60AXv///////////60AAAAIAAAAAAAMAF7//7+lAF6tAAAAXv////+tAAAADAAAAAAADABe////rQBe////////////rQAAAAwAAAAAAAAMAF7///+tAF7///////////+9AAAAAAAAAJaXjQBe////rQBevQAAAN7/////vQAAAJwAAACWl40AXv///60AXv///////////70AAACcAAAAAAAADABe////rQBe////////////v6UAAAAAAFbf/60AXv///60AXr+3l9ff/////7+3l9eft5fX3/+tAF7///+tAF7///////////+/t5fXn7eXhQAAABwAXv///60A3v////////////+tAAAAAABe//+9AF7///+tAN7/////////////////////////vQBe////rQDe/////////////////////60AAAAOoV7///+tQkt7f///7+tre3//rQAAAAAAXv//r6Fe////rUJLe3///////////////////////6+hXv///61CS3t///////////////////+tAAAATABe///vqQAAAHp//+0AAAB+76kAAAAAAFp//+0AXv//76kAAAB6f////////+/ra3tv62t7f//tAF7//++pAAAAen/////////v62t7b+trKQAAAAwAXv//7QAAAAAAfv+tAAAASmkAAAAAAAAAfv+tAF7//+0AAAAAAH7/////7+tpAAAAbAAAAH7/rQBe///tAAAAAAB+/////+/raQAAAGwAAAAAAAAMAF7//70AAAAAAN7/vQAAAAAAAAAAAAAAAEprLQBe//+9AAAAAADe////7+kAAAAAAAgAAABKay0AXv//vQAAAAAA3v//7+tpAAAAAAAIAAAAAAAADABe//+/pQAAANbf/7+3lQAAAAAAAAAAAAAAAAwAXv//v6UAAADW3/////0AAAAAAAAAAAAAAAAMAF7//7+lAAAA1t///+0AAAAAAAAAAAAAAAAAAAwA3v///70Altff/////7+lAAAAAAAAAAAAAAAMAN7///+9AJbX3/////+/pQAAAAAAAAAAAAAADADe////vQCW19////+tAAAAAAAAAAAAAAAAAAAe19////+/99//////////rQAAAAAAAAAAAAAAHtff////v/ff/////////60AAAAAAAAAAAAAAB7X3////7/33///////vQAAAAAAAAAAAAAAAAAASmtra2tre3///////////60AAAAAAAAAAAAAAEpra2tra3t///////////+tAAAAAAAAAAAAAABKa2tra2t7f////////7+3hQAAAAAAAAAAAAAAAAAAAAAAAAB+//////////+9AAAAAAAAAAAAAAAAAAAAAAAAamtre3/////vqQAAAAAAAAAAAAAAAAAAAAAAAH7//////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv//////////v7eXhQAAAAAAAAAAAAAAAAAAAAAAAAB6f+/raQAAAAAAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAAAAAAGppAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAASmtra2tra2tra2trKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKa2tra2tra2tra2spAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","1.05":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABaXl5eXl4UAAAAAAAAAAAAAAAAAAAAAAAAAAAAWl5eXl5eFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAWl5eXl5eXlQAAAAAAAAAAAAAAAAAAAAAAAAAAANbf//////+/t5eXl5eXl5eFAAAAAAAAAAAAAAAA3v//////v7eXl5eXl5eXhQAAAAAAAAAAAAAA3v///////7+3l5eXl5eXl4UAAAAEAAAAAAAAAFbf////////////////////rQAABAAWl5eXhQAW19///////////////////60AAAQAAAAAAAAAVt////////////////////+tAAAADAAAAAAAAABe////////////7+tre2/raykAAAwAXv///60AXv///////////+/ra3tv62spAAAMABaVAJaFAF7////////////v62t7b+trKQAAAAwAAAAAAAAAXv///////////+0AAABsAAAAAAAMAF7///+tAF7////////////tAAAAbAAAAAAADABev/ffrQBe////////////7QAAAGwAAAAAAAAMABQAAACEAF7///////////+tAAAADAAAAAAADABe////rQBe////////////rQAAAAwAAAAAAAwAXv///60AXv///////////60AAAAMAAAAAAAADAAet5fXjQBe////////////vQAAAJwAAACUAIwAXv///60AXv///////////70AAACcAAAAlACMAF7///+tAF7///////////+9AAAAnAAAAAAAAAwAXv///60AXv///////////7+3l9eft5fXn/eNAF7///+tAF7///////////+/t5fXn7eX15/3jQBe////rQBe////////////v7eX15+3l4UAAAAMAF7///+tAF7/////////////////////////rQBe////rQBe/////////////////////////60AXv///60AXv////////////////////+tAAAADABe////rQBKe3///////////////////////60AXv///60ASnt///////////////////////+tAF7///+tAEp7f///////////////////rQAAAAwAXv//76kAAAB6f////////+/ra3tv62t7f/+tAF7//++pAAAAen/////////v62t7b+tre3//rQBe///vqQAAAHp/////////7+tre2/raykAAAAMAF7//+0AAAAAAH7////v62tpAAAAbAAAAG77LQBe///tAAAAAAB+////7+traQAAAGwAAABu+y0AXv//7QAAAAAAfv///+/ra2kAAABsAAAAAAAADABe//+9AAAAAADe////7QAAAAAAAAgAAABIACwAXv//vQAAAAAA3v///+0AAAAAAAAIAAAASAAsAF7//70AAAAAAN7////tAAAAAAAACAAAAAAAAAwAXv//v6UAAADW3////60AAAAAAAAAAAAAAAAMAF7//7+lAAAA1t////+tAAAAAAAAAAAAAAAADABe//+/pQAAANbf////rQAAAAAAAAAAAAAAAAAMAN7///+9ABbX3/////+tAAAAAAAAAAAAAAAADADe////vQAW19//////rQAAAAAAAAAAAAAAAAwA3v///70AFtff/////60AAAAAAAAAAAAAAAAAHtff////v7ff////////rQAAAAAAAAAAAAAAAB7X3////7+33////////60AAAAAAAAAAAAAAAAex8tre3+/t9////////+tAAAAAAAAAAAAAAAAAEpra2tra3t//////////70AAAAAAAAAAAAAAABKa2tra2t7f/////////+9AAAAAAAAAAAAAAAASmkAAAB6f///////////vQAAAAAAAAAAAAAAAAAAAAAAAAAAen////////+/tQAAAAAAAAAAAAAAAAAAAAAAAHp/////////v7UAAAAAAAAAAAAAAAAAAAAAAHp//////////7+1AAAAAAAAAAAAAAAAAAAAAAAAAAB+/////////7+3hQAAAAAAAAAAAAAAAAAAAAAAfv////////+/t4UAAAAAAAAAAAAAAAAAAAAAfv//////////v7eHgQAAAAAAAAAAAAAAAAAAAAAAXv///////////60AAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAFp//////////////QAAAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAAAA/v///////////7+lAAAAAAAAAAAAAAAAAAAAAABKe3///////+/rKQAAAAAAAAAAAAAAAAAAAAAASnt////////v6ykAAAAAAAAAAAAAAAAAAAAAQkt7f///////7+trKQAAAAAAAAAAAAAAAAAAAAAAAAB6f////+/pAAAAAAAAAAAAAAAAAAAAAAAAAAAAen/////v6QAAAAAAAAAAAAAAAAAAAAAAAAAAAHp/////7+kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7////9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/////QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAABW3////7+lAAAAAAAAAAAAAAAAAAAAAAAAAAAAVt////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAN7///////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////v7eXl5eXl5eXhQAAAAAAAAAAAAAA1t///////7+3l5eXl5eXl4UAAAAAAAAAAAAAANbf////////v7UAAAAAAAAAAAAABAAWl5eXhQAW19///////////////////60AAAQAFpeXl4UAVt////////////////////+tAAAEABaXl5eFAFbf//////////+/tQAAAAAAhAAAAAwAXv///60AXv///////////+/ra3tv62spAAAMAF7///+tAF7////////////v62t7b+trKQAADABe////rQBe////////////76sjEweDQwkAAAAMAF7///+tAF7////////////tAAAAbAAAAAAADABe////rQBe////////////7QAAAGwAAAAAAAwAXv///60AXv///////////+0AAABsAAAAAAAADABe////rQBe////////////rQAAAAwAAAAAAAwAXv///60AXv///////////60AAAAMAAAAAAAMAF7///+tAF7///////////+tAAAADAAAAAAAAAwAXv///60AXv///////////70AAACcAAAAlACMAF7///+tAF7///////////+9AAAAnAAAAJQAjABe////rQBe////////////vQAAAJwAAAAAAAAMAF7///+tAF7///////////+/t5fXn7eX15/3jQBe////rQBe////////////v7eX15+3l9ef940AXv///60AXv///////////7+3l9eft5eFAAAADABe////rQBe/////////////////////////60AXv///60AXv////////////////////////+tAF7///+tAF7/////////////////////rQAAAAwAXv///60ASnt///////////////////////+tAF7///+tAEp7f///////////////////////rQBe////rQBKe3///////////////////60AAAAMAF7//++pAAAAen/////////v62t7b+tre3//rQBe///vqQAAAHp/////////7+tre2/ra3t//60AXv//76kAAAB6f////////+/ra3tv62spAAAADABe///tAAAAAAB+////7+traQAAAGwAAABu+y0AXv//7QAAAAAAfv///+/ra2kAAABsAAAAbvstAF7//+0AAAAAAH7////v62tpAAAAbAAAAAAAAAwAXv//vQAAAAAA3v///+0AAAAAAAAIAAAASAAsAF7//70AAAAAAN7////tAAAAAAAACAAAAEgALABe//+9AAAAAADe////7QAAAAAAAAgAAAAAAAAMAF7//7+lAAAA1t////+tAAAAAAAAAAAAAAAADABe//+/pQAAANbf////rQAAAAAAAAAAAAAAAAwAXv//v6UAAADW3////60AAAAAAAAAAAAAAAAADADe////vQAW19//////rQAAAAAAAAAAAAAAAAwA3v///70AFtff/////60AAAAAAAAAAAAAAAAMAN7///+9ABbX3/////+tAAAAAAAAAAAAAAAAAB7X3////7+33////////60AAAAAAAAAAAAAAAAe19////+/t9////////+tAAAAAAAAAAAAAAAAHsfLa3t/v7ff////////rQAAAAAAAAAAAAAAAABKa2tra2t7f/////////+9AAAAAAAAAAAAAAAASmtra2tre3//////////vQAAAAAAAAAAAAAAAEppAAAAen///////////70AAAAAAAAAAAAAAAAAAAAAAAAAAHp/////////v7UAAAAAAAAAAAAAAAAAAAAAAAB6f////////7+1AAAAAAAAAAAAAAAAAAAAAAB6f/////////+/tQAAAAAAAAAAAAAAAAAAAAAAAAAAfv////////+/t4UAAAAAAAAAAAAAAAAAAAAAAH7/////////v7eFAAAAAAAAAAAAAAAAAAAAAH7//////////7+3hQAAAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAABaf////////////60AAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAAAAXv///////////60AAAAAAAAAAAAAAAAAAAAAAP7///////////+tAAAAAAAAAAAAAAAAAAAAAAAASnt////////v6ykAAAAAAAAAAAAAAAAAAAAAAEp7f///////7+spAAAAAAAAAAAAAAAAAAAAAEJLe3///////+/rKQAAAAAAAAAAAAAAAAAAAAAAAAAAen/////v6QAAAAAAAAAAAAAAAAAAAAAAAAAAAHp/////7+kAAAAAAAAAAAAAAAAAAAAAAAAAAAB6f////+/pAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/////QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7////9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABW3////7+lAAAAAAAAAAAAAAAAAAAAAAAAAAAAVt////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////7+3l5eXl5eXl4UAAAAAAAAAAAAAANbf//////+/t5eXl5eXl5eFAAAAAAAAAAAAAAAA3v//////v7eXl5eXl5eXhQAAAAQAFpeXl4UAFtff//////////////////+tAAAEABaXh4EAAFJf////////////////////rQAABAAWl5eXhQAW19///////////////////60AAAAMAF7///+tAF7////////////v62t7b+trKQAADABe/+0AAAAA/v//////////7+tre2/raykAAAwAXv///60AXv///////////+/ra3tv62spAAAADABe////rQBe////////////7QAAAGwAAAAAAAwAXv+9AAAAVt///////////+0AAABsAAAAAAAMAF7///+tAF7////////////tAAAAbAAAAAAAAAwAXv///60AXv///////////60AAAAIAAAAAAAMAF7/v7eFAF7///////////+tAAAADAAAAAAADABe////rQBe////////////rQAAAAwAAAAAAAAMAF7///+tAF7///////////+9AAAAAAAAAJQAjABe////rQBe////////////vQAAAJwAAACUAIwAXv///60AXv///////////70AAACcAAAAAAAADABe////rQBe////////////r6EAAAAAAFIf940AXv///60AXv///////////7+3l9eft5fXn/eNAF7///+tAF7///////////+/t5fXn7eXhQAAAAwAXv///60AXv///////////+0AAAAAAAAAfv+tAF7///+tAF7/////////////////////////rQBe////rQBe/////////////////////60AAAAMAF7///+tAEp7f/////////+9AAAAAAAAAN7/rQBe////rQBKe3///////////////////////60AXv///60ASnt///////////////////+tAAAADABe///vqQAAAHp/////////r6EAAAAAAFJf/60AXv//76kAAAB6f////////+/ra3tv62t7f/+tAF7//++pAAAAen/////////v62t7b+trKQAAAAwAXv//7QAAAAAAfv///+/ra2kAAAAAAAAAbvstAF7//+0AAAAAAH7////v62tpAAAAbAAAAG77LQBe///tAAAAAAB+////7+traQAAAGwAAAAAAAAMAF7//70AAAAAAN7////tAAAAAAAAAAAAAEgALABe//+9AAAAAADe////7QAAAAAAAAgAAABIACwAXv//vQAAAAAA3v///+0AAAAAAAAIAAAAAAAADABe//+/pQAAANbf////rQAAAAAAAAAAAAAAAAwAXv//v6UAAADW3////60AAAAAAAAAAAAAAAAMAF7//7+lAAAA1t////+tAAAAAAAAAAAAAAAAAAwA3v///70AFtff/////60AAAAAAAAAAAAAAAAMAN7///+9ABbX3/////+tAAAAAAAAAAAAAAAADADe////vQAW19//////rQAAAAAAAAAAAAAAAAAe19////+/t9////////+tAAAAAAAAAAAAAAAAHtff////v7ff////////rQAAAAAAAAAAAAAAAB7X3////7+33////////60AAAAAAAAAAAAAAAAASmtra2tre3//////////vQAAAAAAAAAAAAAAAEpra2tra3t//////////70AAAAAAAAAAAAAAABKa2tra2t7f/////////+9AAAAAAAAAAAAAAAAAAAAAAAAAAB6f////////7+1AAAAAAAAAAAAAAAAAAAAAAAAamtra3t//++rIQAAAAAAAAAAAAAAAAAAAAAAAHp/////////v7UAAAAAAAAAAAAAAAAAAAAAAAAAAH7/////////v7eHgQAAAAAAAAAAAAAAAAAAAAAAAAAAamtpAAAAAAAAAAAAAAAAAAAAAAAAAAAAfv////////+/t4UAAAAAAAAAAAAAAAAAAAAAAABe/////////////QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAAAAXv///////////7+lAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAAAAAEpra2tra2tra2trKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASmtra2tra2traykAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}
+function graph(rad){
+ if(nav.has(rad))return nav.get(rad)
+ const bits=atob(routesData[rad]),nodes=[],steps=[-1,1,N,-N,1+N,-1-N,1-N,N-1]
+ for(let id=0;id<L;id++){
+  let {x,z}=waypoint(id%N-42,Math.floor(id/N)-70),mask=bits.charCodeAt(id),adj=[]
+  for(let j=0;j<8;j++)if(mask&(1<<j))adj.push(id+steps[j])
+  nodes.push({id,x,z,y:floor(x,z),adj,ok:!!mask})
+ }
+ if(rad<1)for(let d of decks){
+  let prev=d.x-3+42+N*(d.z+4+70)
+  for(let k=-2;k<=2;k++){
+   let id=nodes.length
+   nodes.push({id,x:d.x+k,z:d.z+4,y:0,ok:true,adj:[prev]})
+   nodes[prev].adj.push(id);prev=id
+  }
+  let last=d.x+3+42+N*(d.z+4+70)
+  nodes[last].adj.push(prev);nodes[prev].adj.push(last)
+ }
+ nav.set(rad,nodes);return nodes
+}
+function accessible(a,b,r,h){
+ const n=Math.max(1,Math.ceil(dist(a,b)*4))
+ let y=a.y||0
+ for(let j=1;j<=n;j++){
+  const x=a.x+(b.x-a.x)*j/n,z=a.z+(b.z-a.z)*j/n
+  if(inWall(x,z,y,r,h))return false
+  let next=support(x,z,y,r)
+  if(Math.abs(next-y)>.32)return false
+  y=next
+ }
+ return Math.abs((b.y||0)-y)<.35
+}
 function path(p,q,r){
- if(dist(p,q)<1.6)return q
- let rad=r>.9?1.01:r>.6?.86:.56
- if(!nav.has(rad)){
- const dirs=[-1,1,N,-N,N+1,-N-1,1-N,N-1],bits=atob(({"0.56":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWl5eXl5eXl4UAAAAAAAAAAAAAAAAAAAAAAAAAFpeXl5eXl5eFAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAB6Xl5eXl5eXjQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7/////////vQAAAAAAAAAAAAAAAAAAAAAAAADe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAAN7/////////v7eXl5eXl5eXhQAAAAAAAAAAAADe/////////7+3l5eXl5eXl4UAFAAAAAAAAABW3/////////+/t5eXl5eXl5eFAAAWhQAAAAAAAFbf/////////////////////60AFoUWl5eFAABW3/////////////////////+tAB6lAAAAAAAAXv//////////////////////rQAAXq0AAAAAAADe/////////////+/7f//v+3+tAF6tXv//vQAA3v/////////////v+3//7/t/rQBerRaXl5UAAN7/////////////7/t//+/7f60AAF6tAAAAAABW3////////////+/pAHpv6QB6LQBerV7//7+lVt/////////////v6QB6b+kAei0AXq1e//+/pVbf////////////7+kAem/pAHotAABerRaXl5eFXv/////////////9AAAA/AAAAKwAXq1e////rV7//////////////QAAAPwAAACsAF6tXv///61e//////////////0AAAD8AAAArAAAXq1e////rV7/////////////v7UA1p+1ANafl9+tXv///61e/////////////7+1ANaftQDWn5ffrV7///+tXv////////////+/tQDWn7UA1o0AAF6tXv///61e//////////////+/99//v/ff////rV7///+tXv//////////////v/ff/7/33////61e////rV7//////////////7/33/+/99+tAABerV7///+tXv///////////////////////////61e////rV7///////////////////////////+tXv///61e////////////////////////rQAAXq1e////rU77f/////////////////////////+tXv///61O+3//////////////////////////rV7///+tTvt//////////////////////60AAF6tXv///61IAGp////////////v+3//7/t/////rV7///+tSABqf///////////7/t//+/7f////61e////rUgAan///////////+/7f//v+3+tAABerV7///+tAAAAXv//////7/tv6QB6b+kAen///61e////rQAAAF7//////+/7b+kAem/pAHp///+tXv///60AAABe///////v+2/pAHpv6QB6LQAAXq1e////rQAAAF7//////+0AeAAAAPwAAADua3+tXv///60AAABe///////tAHgAAAD8AAAA7mt/rV7///+tAAAAXv//////7QB4AAAA/AAAAKwAAF69Xv///62UAJbf//////+tAAAgAEILIQBCCQBevV7///+tlACW3///////rQAAIABCCyEAQgkAXr1e////rZQAlt///////60AACAAQgshAEIJAABev///////n/ff////////rQAAAAAAAAAAAAAAXr///////5/33////////60AAAAAAAAAAAAAAF6///////+f99////////+tAAAAAAAAAAAAAAAASmtra2tre3///////////60AAAAAAAAAAAAAAEpra2tra3t///////////+tAAAAAAAAAAAAAABe7+tre3//////////////rQAAAAAAAAAAAAAAAAAAAAAAAAB+//////////+9AAAAAAAAAAAAAAAAAAAAAAAAfv//////////vQAAAAAAAAAAAAAATmkAAABqf////////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv//////////v7eXhQAAAAAAAAAAAAAAAAAAAF7//////////7+3l4UAAAAAAAAAAAgAAAAAAFp///////////+/t5eHgQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAfv//////////////7QAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAADe//////////////+9AAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAEAAAAAABW3///////////////r6EAAAAAAAQAAAAAAAAAAABKa2t////////va2spAAAAAAAAAAAAAAAAAAAASmtrf///////72trKQAAAAAAAAAACgEAAAACS2tra3///////+9ra2kAAAAAAAIJAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAFt///////7+FAAAAAAAAAAAAAAAAAAAAAAAAABbf//////+/hQAAAAAAAAAAAAAAAAAAAAAAAAAW3///////v4UAAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////vQAAAAAAAAAAAAAAAAAAAAAAAABe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+/tQAAAAAAAACEAAAAAAAAAAAAAADe/////////7+3l5eXl5eXl4UAAAAAAAAAAAAA3v////////+/t5eXl5eXl5eFAAAAAAAAAAAAAN7//////////7+1AAAAAADWjQAAFoUWl5eFAABW3/////////////////////+tABaFFpeXhQAAVt//////////////////////rQAWhRaXl4UAAFbf////////////v7eVAJbX360AAF6tXv//vQAA3v/////////////v+3//7/t/rQBerV7//70AAN7/////////////7/t//+/7f60AXq1e//+9AADe/////////////+/7P/fP+3+tAABerV7//7+lVt/////////////v6QB6b+kAei0AXq1e//+/pVbf////////////7+kAem/pAHotAF6tXv//v6VW3////////////+/pAHpv6QB6LQAAXq1e////rV7//////////////QAAAPwAAACsAF6tXv///61e//////////////0AAAD8AAAArABerV7///+tXv/////////////9AAAA/AAAAKwAAF6tXv///61e/////////////7+1ANaftQDWn5ffrV7///+tXv////////////+/tQDWn7UA1p+X361e////rV7/////////////v7UA1p+1ANaNAABerV7///+tXv//////////////v/ff/7/33////61e////rV7//////////////7/33/+/99////+tXv///61e//////////////+/99//v/ffrQAAXq1e////rV7///////////////////////////+tXv///61e////////////////////////////rV7///+tXv///////////////////////60AAF6tXv///61O+3//////////////////////////rV7///+tTvt//////////////////////////61e////rU77f/////////////////////+tAABerV7///+tSABqf///////////7/t//+/7f////61e////rUgAan///////////+/7f//v+3////+tXv///61IAGp////////////v+3//7/t/rQAAXq1e////rQAAAF7//////+/7b+kAem/pAHp///+tXv///60AAABe///////v+2/pAHpv6QB6f///rV7///+tAAAAXv//////7/tv6QB6b+kAei0AAF6tXv///60AAABe///////tAHgAAAD8AAAA7mt/rV7///+tAAAAXv//////7QB4AAAA/AAAAO5rf61e////rQAAAF7//////+0AeAAAAPwAAACsAABevV7///+tlACW3///////rQAAIABCCyEAQgkAXr1e////rZQAlt///////60AACAAQgshAEIJAF69Xv///62UAJbf//////+tAAAgAEILIQBCCQAAXr///////5/33////////60AAAAAAAAAAAAAAF6///////+f99////////+tAAAAAAAAAAAAAABev///////n/ff////////rQAAAAAAAAAAAAAAAEpra2tra3t///////////+tAAAAAAAAAAAAAABKa2tra2t7f///////////rQAAAAAAAAAAAAAAXu/ra3t//////////////60AAAAAAAAAAAAAAAAAAAAAAAAAfv//////////vQAAAAAAAAAAAAAAAAAAAAAAAH7//////////70AAAAAAAAAAAAAAE5pAAAAan////////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7//////////7+3l4UAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAIAAAAAABaf///////////v7eXhQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAH7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAA3v//////////////rQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAABAAAAAAAVt///////////////60AAAAAAAAAAAAAAAAAAAAASmtrf///////72trKQAAAAAAAAAAAAAAAAAAAEpra3///////+9raykAAAAAAAAAAAoBAAAAAktra2t////////va2spAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAABbf//////+/hQAAAAAAAAAAAAAAAAAAAAAAAAAW3///////v4UAAAAAAAAAAAAAAAAAAAAAAAAAFt///////7+FAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7/////////vQAAAAAAAAAAAAAAAAAAAAAAAAAA3v////////+/t5eXl5eXl5eFAAAAAAAAAAAAAN7/////////v7eXl5eXl5eXhQAAAAAAAAAAAADe/////////7+3l5eXl5eXl4UAABaFFpeXhQAAVt//////////////////////rQAWhRaXl4UAAFbf/////////////////////60AFoUWl5eFAABW3/////////////////////+tAABerV7//70AAN7/////////////7/t//+/7f60AXq1e//+9AADe/////////////+/7f//v+3+tAF6tXv//vQAA3v/////////////v+3//7/t/rQAAXq1e//+/pVbf////////////7+kAem/pAHotAF6tXv//v6VW3////////////+/pAHpv6QB6LQBerV7//7+lVt/////////////v6QB6b+kAei0AAF6tXv///61e//////////////0AAAD4AAAArABerV7///+tXv/////////////9AAAA/AAAAKwAXq1e////rV7//////////////QAAAPwAAACsAABerV7///+tXv////////////+/pQBAACAAVp+X361e////rV7/////////////v7UA1p+1ANafl9+tXv///61e/////////////7+1ANaftQDWjQAAXq1e////rV7//////////////60AAAAAAF7///+tXv///61e//////////////+/99//v/ff////rV7///+tXv//////////////v/ff/7/3360AAF6tXv///61e//////////////+tAAAAAABe////rV7///+tXv///////////////////////////61e////rV7///////////////////////+tAABerV7///+tTvt/////////////rQAAAAAAXv///61e////rU77f/////////////////////////+tXv///61O+3//////////////////////rQAAXq1e////rUgAan///////////60AAAAAAF7///+tXv///61IAGp////////////v+3//7/t/////rV7///+tSABqf///////////7/t//+/7f60AAF6tXv///60AAABe///////v+2+pABAAgABaf///rV7///+tAAAAXv//////7/tv6QB6b+kAen///61e////rQAAAF7//////+/7b+kAem/pAHotAABerV7///+tAAAAXv//////7QB4AAAA9AAAAO5rf61e////rQAAAF7//////+0AeAAAAPwAAADua3+tXv///60AAABe///////tAHgAAAD8AAAArAAAXr1e////rZQAlt///////60AACAAQgshAEIJAF69Xv///62UAJbf//////+tAAAgAEILIQBCCQBevV7///+tlACW3///////rQAAIABCCyEAQgkAAF6///////+f99////////+tAAAAAAAAAAAAAABev///////n/ff////////rQAAAAAAAAAAAAAAXr///////5/33////////60AAAAAAAAAAAAAAABKa2tra2t7f///////////rQAAAAAAAAAAAAAASmtra2tre3///////////60AAAAAAAAAAAAAAEpra2tra3t///////////+tAAAAAAAAAAAAAAAAAAAAAAAAAH7//////////70AAAAAAAAAAAAAAAAAAAAAAAB+//////////+9AAAAAAAAAAAAAAAAAAAAAAAAfv//////////vQAAAAAAAAAAAAAAAAAAAAAAAABe//////////+/t5eHgQAAAAAAAAAAAAAAAAAASmtre3/////vqyMDAwEAAAAAAAAAAAAAAAAAAF7//////////7+3l4UAAAAAAAAAAAAAAAAAAAAAXv//////////////7QAAAAAAAAAAAAAAAAAAAAAAAAB6f+/raQAAAAAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAAAAAAGppAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABe//////////////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////v6UAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAEpra2tra2tra2tra2srAQAAAAIJAAAAAAAAAAAAAAAAAAAAAAAAAAAACgEAAAACCQAAAAAAAAAASmtra2tra2tra2trKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","0.86":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFpeXl5eXl5eFAAAAAAAAAAAAAAAAAAAAAAAAABaXl5eXl5eXhQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAhAAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAACet5eXl5eX140AAAAAAAAAAAAAAAAAAAAAAAAAAN7/////////v5eXl5eXl5eFAAAAAAAAAAAAAABe/////////7+Xl5eXl5eXhQAAAAAAAAAAAABW3/////////+/l5eXl5eXl4UAAAAABAAAAAAAAFbf////////////////////rQAAAAQWl5eFAAAW3////////////////////60AAAAEAAAAAAAAXv////////////////////+tAAAAAAwAAAAAAADe////////////7+tre2/raykAAAAMXv//vQAA3v///////////+/ra3tv62spAAAADBaXl5UAAN7////////////v62t7b+trKQAAAAAMAAAAAABW3////////////+0AAABsAAAAAAAADF7//7+lVt/////////////tAAAAbAAAAAAAAAxe//+/pVbf////////////7QAAAGwAAAAAAAAADBaXl5eFXv////////////+tAAAADAAAAAAAAIxe////rV7/////////////rQAAAAwAAAAAAACMXv///61e/////////////60AAAAMAAAAAAAAAAxe////rV7/////////////vQAAAJwAAACWl9eNXv///61e/////////////70AAACcAAAAlpfXjV7///+tXv////////////+9AAAAnAAAAAAAAAAMXv///61e/////////////7+3l9eft5fX3///rV7///+tXv////////////+/t5fXn7eX19///61e////rV7/////////////v7eX15+3l4UAAAAADF7///+tXv///////////////////////////61e////rV7///////////////////////////+tXv///61e//////////////////////+tAAAAAAxe////rU7re3////////////////////////+tXv///61O63t/////////////////////////rV7///+tTut7f///////////////////rQAAAAAMXv//76lIAAB6f////////+/ra3tv62t7f///rV7//++pSAAAen/////////v62t7b+tre3///61e///vqUgAAHp/////////7+tre2/raykAAAAADF7//+0AAAAAAH7/////7+tpAAAAbAAAAH7//61e///tAAAAAAB+/////+/raQAAAGwAAAB+//+tXv//7QAAAAAAfv/////v62kAAABsAAAAAAAAAAxe//+9AAAAAADe////7+kAAAAAAAgAAABKa3stXv//vQAAAAAA3v///+/pAAAAAAAIAAAASmt7LV7//70AAAAAAN7////v6QAAAAAACAAAAAAAAAAcXv//v6WUAADW3/////0AAAAAAAAAAAAAAAAAPF7//7+llAAA1t/////9AAAAAAAAAAAAAAAAADxe//+/pZQAANbf/////QAAAAAAAAAAAAAAAAAAHv//////n7fX3/////+/pQAAAAAAAAAAAAAAAB7//////5+319//////v6UAAAAAAAAAAAAAAAAe//////+ft9ff/////7+lAAAAAAAAAAAAAAAAAEpra2tre3///////////60AAAAAAAAAAAAAAABKa2tra3t///////////+tAAAAAAAAAAAAAAAASmtra3t/////////////rQAAAAAAAAAAAAAAAAAAAAAAAAB+//////////+tAAAAAAAAAAAAAAAAAAAAAAAAfv//////////rQAAAAAAAAAAAAAAAAAAAAAAen///////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv//////////vQAAAAAAAAAAAAAAAAAAAAAAAF7//////////70AAAAAAAAAAAAAAAAAAAAAAAB+//////////+9AAAAAAAAAAAAAAAAAAAAAAAAAF7//////////7+3l4UAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAAAAAAAAAAXv//////////v7eXhQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAEpre3///////+/raykAAAAAAAAAAAAAAAAAAABKa3t////////v62spAAAAAAAAAAAAAAAAAAAASmt7f///////7+trKQAAAAAAAAAAAAAAAAAAAAAAAAB+///////tAAAAAAAAAAAAAAAAAAAAAAAAAAAAfv//////7QAAAAAAAAAAAAAAAAAAAAAAAAAAAH7//////+0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf//////+/pQAAAAAAAAAAAAAAAAAAAAAAAABW3///////v6UAAAAAAAAAAAAAAAAAAAAAAAAAVt///////7+lAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAABe/////////7+Xl5eXl5eXhQAAAAAAAAAAAAAA3v////////+/l5eXl5eXl4UAAAAAAAAAAAAAAN7/////////v7UAAAAAAAAAAAAAAAQWl5eFAAAW3////////////////////60AAAAEFpeXhQAAVt////////////////////+tAAAABBaXl4UAAFbf//////////+/t5UAAACWhQAAAAAMXv//vQAA3v///////////+/ra3tv62spAAAADF7//70AAN7////////////v62t7b+trKQAAAAxe//+9AADe////////////7+srMwfDSykAAAAADF7//7+lVt/////////////tAAAAbAAAAAAAAAxe//+/pVbf////////////7QAAAGwAAAAAAAAMXv//v6VW3////////////+0AAABsAAAAAAAAAAxe////rV7/////////////rQAAAAwAAAAAAACMXv///61e/////////////60AAAAMAAAAAAAAjF7///+tXv////////////+tAAAADAAAAAAAAAAMXv///61e/////////////70AAACcAAAAlpfXjV7///+tXv////////////+9AAAAnAAAAJaX141e////rV7/////////////vQAAAJwAAAAAAAAADF7///+tXv////////////+/t5fXn7eX19///61e////rV7/////////////v7eX15+3l9ff//+tXv///61e/////////////7+3l9eft5eFAAAAAAxe////rV7///////////////////////////+tXv///61e////////////////////////////rV7///+tXv//////////////////////rQAAAAAMXv///61O63t/////////////////////////rV7///+tTut7f////////////////////////61e////rU7re3///////////////////60AAAAADF7//++pSAAAen/////////v62t7b+tre3///61e///vqUgAAHp/////////7+tre2/ra3t///+tXv//76lIAAB6f////////+/ra3tv62spAAAAAAxe///tAAAAAAB+/////+/raQAAAGwAAAB+//+tXv//7QAAAAAAfv/////v62kAAABsAAAAfv//rV7//+0AAAAAAH7/////7+tpAAAAbAAAAAAAAAAMXv//vQAAAAAA3v///+/pAAAAAAAIAAAASmt7LV7//70AAAAAAN7////v6QAAAAAACAAAAEprey1e//+9AAAAAADe////7+kAAAAAAAgAAAAAAAAAHF7//7+llAAA1t/////9AAAAAAAAAAAAAAAAADxe//+/pZQAANbf/////QAAAAAAAAAAAAAAAAA8Xv//v6WUAADW3/////0AAAAAAAAAAAAAAAAAAB7//////5+319//////v6UAAAAAAAAAAAAAAAAe//////+ft9ff/////7+lAAAAAAAAAAAAAAAAHv//////n7fX3/////+/pQAAAAAAAAAAAAAAAABKa2tra3t///////////+tAAAAAAAAAAAAAAAASmtra2t7f///////////rQAAAAAAAAAAAAAAAEpra2t7f////////////60AAAAAAAAAAAAAAAAAAAAAAAAAfv//////////rQAAAAAAAAAAAAAAAAAAAAAAAH7//////////60AAAAAAAAAAAAAAAAAAAAAAHp///////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7//////////70AAAAAAAAAAAAAAAAAAAAAAABe//////////+9AAAAAAAAAAAAAAAAAAAAAAAAfv//////////vQAAAAAAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAAAAAAAAAAXv//////////v7eXhQAAAAAAAAAAAAAAAAAAAF7//////////7+3l4UAAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABKa3t////////v62spAAAAAAAAAAAAAAAAAAAASmt7f///////7+trKQAAAAAAAAAAAAAAAAAAAEpre3///////+/raykAAAAAAAAAAAAAAAAAAAAAAAAAfv//////7QAAAAAAAAAAAAAAAAAAAAAAAAAAAH7//////+0AAAAAAAAAAAAAAAAAAAAAAAAAAAB+///////tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAABW3///////v6UAAAAAAAAAAAAAAAAAAAAAAAAAVt///////7+lAAAAAAAAAAAAAAAAAAAAAAAAAFbf//////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAABe/////////60AAAAAAAAAAAAAAAAAAAAAAAAAXv////////+tAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+/l5eXl5eXl4UAAAAAAAAAAAAAAN7/////////v5eXl5eXl5eFAAAAAAAAAAAAAABe/////////7+Xl5eXl5eXhQAAAAAEFpeXhQAAFt////////////////////+tAAAABBaXl4UAAFbf////////////////////rQAAAAQWl5eFAAAW3////////////////////60AAAAADF7//70AAN7////////////v62t7b+trKQAAAAxe//+9AADe////////////7+tre2/raykAAAAMXv//vQAA3v///////////+/ra3tv62spAAAAAAxe//+/pVbf////////////7QAAAGwAAAAAAAAMXv//v6VW3////////////+0AAABsAAAAAAAADF7//7+lVt/////////////tAAAAbAAAAAAAAAAMXv///61e/////////////60AAAAIAAAAAAAAjF7///+tXv////////////+tAAAADAAAAAAAAIxe////rV7/////////////rQAAAAwAAAAAAAAADF7///+tXv////////////+9AAAAAAAAAJaX141e////rV7/////////////vQAAAJwAAACWl9eNXv///61e/////////////70AAACcAAAAAAAAAAxe////rV7/////////////v6UAAAAAAFbf//+tXv///61e/////////////7+3l9eft5fX3///rV7///+tXv////////////+/t5fXn7eXhQAAAAAMXv///61e//////////////+tAAAAAABe////rV7///+tXv///////////////////////////61e////rV7//////////////////////60AAAAADF7///+tTut7f///////////rQAAAAAAXv///61e////rU7re3////////////////////////+tXv///61O63t///////////////////+tAAAAAAxe///vqUgAAHp/////////76kAAAAAAFp///+tXv//76lIAAB6f////////+/ra3tv62t7f///rV7//++pSAAAen/////////v62t7b+trKQAAAAAMXv//7QAAAAAAfv/////v62kAAAAAAAAAfv//rV7//+0AAAAAAH7/////7+tpAAAAbAAAAH7//61e///tAAAAAAB+/////+/raQAAAGwAAAAAAAAADF7//70AAAAAAN7////v6QAAAAAAAAAAAEprey1e//+9AAAAAADe////7+kAAAAAAAgAAABKa3stXv//vQAAAAAA3v///+/pAAAAAAAIAAAAAAAAABxe//+/pZQAANbf/////QAAAAAAAAAAAAAAAAA8Xv//v6WUAADW3/////0AAAAAAAAAAAAAAAAAPF7//7+llAAA1t/////9AAAAAAAAAAAAAAAAAAAe//////+ft9ff/////7+lAAAAAAAAAAAAAAAAHv//////n7fX3/////+/pQAAAAAAAAAAAAAAAB7//////5+319//////v6UAAAAAAAAAAAAAAAAASmtra2t7f///////////rQAAAAAAAAAAAAAAAEpra2tre3///////////60AAAAAAAAAAAAAAABKa2tra3t///////////+tAAAAAAAAAAAAAAAAAAAAAAAAAH7//////////60AAAAAAAAAAAAAAAAAAAAAAAB+//////////+tAAAAAAAAAAAAAAAAAAAAAAAAfv//////////rQAAAAAAAAAAAAAAAAAAAAAAAABe//////////+9AAAAAAAAAAAAAAAAAAAAAAAASmtre3/////vqQAAAAAAAAAAAAAAAAAAAAAAAF7//////////70AAAAAAAAAAAAAAAAAAAAAAAAAXv//////////v7eXhQAAAAAAAAAAAAAAAAAAAAAAAAB6f+/raQAAAAAAAAAAAAAAAAAAAAAAAABe//////////+/t5eFAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAAAAAAAGppAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////////////rQAAAAAAAAAAAAAAAAAAAABe//////////////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////////////60AAAAAAAAAAAAAAAAAAAAASmtra2tra2tra2trKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKa2tra2tra2tra2spAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","1.01":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABaXl5eXl4UAAAAAAAAAAAAAAAAAAAAAAAAAAAAWl5eXl5eFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////7+lAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAWl5eXl5eXl4UAAAAAAAAAAAAAAAAAAAAAAAAAANbf////////v5eXl5eXl5eFAAAAAAAAAAAAAABW3////////7+Xl5eXl5eXhQAAAAAAAAAAAAAA3v////////+/l5eXl5eXl4UAAAAABAAAAAAAAFbf////////////////////rQAAAAQWl5UAAAAW3////////////////////60AAAAAAAAAAAAAVt////////////////////+tAAAAAAwAAAAAAADe////////////7+tre2/raykAAAAMXv+/pQAA3v///////////+/ra3tv62spAAAABBaVAIQAAN7////////////v62t7b+trKQAAAAAMAAAAAABW3////////////+0AAABsAAAAAAAADF7//7+FVt/////////////tAAAAbAAAAAAAAAxev/efhVbf////////////7QAAAGwAAAAAAAAADBaXl5eFXv////////////+tAAAADAAAAAAAAIxe////rV7/////////////rQAAAAwAAAAAAACMXv///61e/////////////60AAAAMAAAAAAAAAAxe////rV7/////////////vQAAAJwAAACUANaNXv///61e/////////////70AAACcAAAAlADWjV7///+tXv////////////+9AAAAnAAAAAAAAAAMXv///61e/////////////7+3l9eft5fXn/ffrV7///+tXv////////////+/t5fXn7eX15/3361e////rV7/////////////v7eX15+3l4UAAAAADF7///+tXv///////////////////////////61e////rV7///////////////////////////+tXv///61e//////////////////////+tAAAAAAxe////rU7re3////////////////////////+tXv///61O63t/////////////////////////rV7///+tTut7f///////////////////rQAAAAAMXv//76lIAAB6f////////+/ra3tv62t7f///rV7//++pSAAAen/////////v62t7b+tre3///61e///vqUgAAHp/////////7+tre2/raykAAAAADF7//+0AAAAAAH7////v62tpAAAAbAAAAG77f61e///tAAAAAAB+////7+traQAAAGwAAABu+3+tXv//7QAAAAAAfv///+/ra2kAAABsAAAAAAAAAAxe//+9AAAAAADe////7QAAAAAAAAgAAABIAHotXv//vQAAAAAA3v///+0AAAAAAAAIAAAASAB6LV7//70AAAAAAN7////tAAAAAAAACAAAAAAAAAAcXv//v6WUAADW3////70AAAAAAAAAAAAAAAAAPF7//7+llAAA1t////+9AAAAAAAAAAAAAAAAADxe//+/pZQAANbf////vQAAAAAAAAAAAAAAAAAAHv//////n7fX3/////+/pQAAAAAAAAAAAAAAAB7//////5+319//////v6UAAAAAAAAAAAAAAAAe7/t///+ft9ff/////7+lAAAAAAAAAAAAAAAAAEpra2tre3///////////60AAAAAAAAAAAAAAABKa2tra3t///////////+tAAAAAAAAAAAAAAAASmkAant/////////////rQAAAAAAAAAAAAAAAAAAAAAAAAB6f/////////+tAAAAAAAAAAAAAAAAAAAAAAAAen//////////rQAAAAAAAAAAAAAAAAAAAAAAen///////////60AAAAAAAAAAAAAAAAAAAAAAAAAAH7/////////vQAAAAAAAAAAAAAAAAAAAAAAAAB+/////////70AAAAAAAAAAAAAAAAAAAAAAAB+//////////+9AAAAAAAAAAAAAAAAAAAAAAAAAABe/////////7+3hQAAAAAAAAAAAAAAAAAAAAAAXv////////+/t4UAAAAAAAAAAAAAAAAAAAAAWn//////////v7eHgQAAAAAAAAAAAAAAAAAAAAAAXv///////////60AAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAAD+/////////////QAAAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAABW3////////////7+lAAAAAAAAAAAAAAAAAAAAAABKe3///////+/rKQAAAAAAAAAAAAAAAAAAAAAASnt////////v6ykAAAAAAAAAAAAAAAAAAAAASmt7f///////7+trKQAAAAAAAAAAAAAAAAAAAAAAAAB6f////+/pAAAAAAAAAAAAAAAAAAAAAAAAAAAAen/////v6QAAAAAAAAAAAAAAAAAAAAAAAAAAAHp/////7+kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7////9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/////QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAABW3////7+lAAAAAAAAAAAAAAAAAAAAAAAAAAAAVt////+/tQAAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////7+hAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe////////pQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAAXv///////60AAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAN7///////+9AAAAAAAAAAAAAAAAAAAAAAAAAABW3////////7+Xl5eXl5eXhQAAAAAAAAAAAAAA1t////////+/l5eXl5eXl4UAAAAAAAAAAAAAANbf////////v7UAAAAAAAAAAAAAAAQWl5UAAAAW3////////////////////60AAAAEFpeVAAAAVt////////////////////+tAAAABBaXlQAAAFbf//////////+/tQAAAAAAhAAAAAAMXv+/pQAA3v///////////+/ra3tv62spAAAADF7/v6UAAN7////////////v62t7b+trKQAAAAxe/7+lAADe////////////76sjEweDQwkAAAAADF7//7+FVt/////////////tAAAAbAAAAAAAAAxe//+/hVbf////////////7QAAAGwAAAAAAAAMXv//v4VW3////////////+0AAABsAAAAAAAAAAxe////rV7/////////////rQAAAAwAAAAAAACMXv///61e/////////////60AAAAMAAAAAAAAjF7///+tXv////////////+tAAAADAAAAAAAAAAMXv///61e/////////////70AAACcAAAAlADWjV7///+tXv////////////+9AAAAnAAAAJQA1o1e////rV7/////////////vQAAAJwAAAAAAAAADF7///+tXv////////////+/t5fXn7eX15/3361e////rV7/////////////v7eX15+3l9ef99+tXv///61e/////////////7+3l9eft5eFAAAAAAxe////rV7///////////////////////////+tXv///61e////////////////////////////rV7///+tXv//////////////////////rQAAAAAMXv///61O63t/////////////////////////rV7///+tTut7f////////////////////////61e////rU7re3///////////////////60AAAAADF7//++pSAAAen/////////v62t7b+tre3///61e///vqUgAAHp/////////7+tre2/ra3t///+tXv//76lIAAB6f////////+/ra3tv62spAAAAAAxe///tAAAAAAB+////7+traQAAAGwAAABu+3+tXv//7QAAAAAAfv///+/ra2kAAABsAAAAbvt/rV7//+0AAAAAAH7////v62tpAAAAbAAAAAAAAAAMXv//vQAAAAAA3v///+0AAAAAAAAIAAAASAB6LV7//70AAAAAAN7////tAAAAAAAACAAAAEgAei1e//+9AAAAAADe////7QAAAAAAAAgAAAAAAAAAHF7//7+llAAA1t////+9AAAAAAAAAAAAAAAAADxe//+/pZQAANbf////vQAAAAAAAAAAAAAAAAA8Xv//v6WUAADW3////70AAAAAAAAAAAAAAAAAAB7//////5+319//////v6UAAAAAAAAAAAAAAAAe//////+ft9ff/////7+lAAAAAAAAAAAAAAAAHu/7f///n7fX3/////+/pQAAAAAAAAAAAAAAAABKa2tra3t///////////+tAAAAAAAAAAAAAAAASmtra2t7f///////////rQAAAAAAAAAAAAAAAEppAGp7f////////////60AAAAAAAAAAAAAAAAAAAAAAAAAen//////////rQAAAAAAAAAAAAAAAAAAAAAAAHp//////////60AAAAAAAAAAAAAAAAAAAAAAHp///////////+tAAAAAAAAAAAAAAAAAAAAAAAAAAB+/////////70AAAAAAAAAAAAAAAAAAAAAAAAAfv////////+9AAAAAAAAAAAAAAAAAAAAAAAAfv//////////vQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+/t4UAAAAAAAAAAAAAAAAAAAAAAF7/////////v7eFAAAAAAAAAAAAAAAAAAAAAFp//////////7+3hQAAAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAAAA/v///////////60AAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAAAAXv///////////60AAAAAAAAAAAAAAAAAAAAAVt////////////+tAAAAAAAAAAAAAAAAAAAAAAAASnt////////v6ykAAAAAAAAAAAAAAAAAAAAAAEp7f///////7+spAAAAAAAAAAAAAAAAAAAAAEpre3///////+/rKQAAAAAAAAAAAAAAAAAAAAAAAAAAen/////v6QAAAAAAAAAAAAAAAAAAAAAAAAAAAHp/////7+kAAAAAAAAAAAAAAAAAAAAAAAAAAAB6f////+/pAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/////QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7////9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABW3////7+lAAAAAAAAAAAAAAAAAAAAAAAAAAAAVt////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAAAFbf////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////60AAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+tAAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////rQAAAAAAAAAAAAAAAAAAAAAAAAAAAABe//////+9AAAAAAAAAAAAAAAAAAAAAAAAAAAAXv//////vQAAAAAAAAAAAAAAAAAAAAAAAAAAAF7//////70AAAAAAAAAAAAAAAAAAAAAAAAAAAAA3v//////v6UAAAAAAAAAAAAAAAAAAAAAAAAAAN7//////7+lAAAAAAAAAAAAAAAAAAAAAAAAAADe//////+/pQAAAAAAAAAAAAAAAAAAAAAAAAAAVt////////+/l5eXl5eXl4UAAAAAAAAAAAAAANbf////////v5eXl5eXl5eFAAAAAAAAAAAAAABW3////////7+Xl5eXl5eXhQAAAAAEFpeVAAAAFt////////////////////+tAAAABBaXlQAAAFbf////////////////////rQAAAAQWl5UAAAAW3////////////////////60AAAAADF7/v6UAAN7////////////v62t7b+trKQAAAAxe/7+lAADe////////////7+tre2/raykAAAAMXv+/pQAA3v///////////+/ra3tv62spAAAAAAxe//+/hVbf////////////7QAAAGwAAAAAAAAMXv//v4VW3////////////+0AAABsAAAAAAAADF7//7+FVt/////////////tAAAAbAAAAAAAAAAMXv///61e/////////////60AAAAIAAAAAAAAjF7///+tXv////////////+tAAAADAAAAAAAAIxe////rV7/////////////rQAAAAwAAAAAAAAADF7///+tXv////////////+9AAAAAAAAAJQA1o1e////rV7/////////////vQAAAJwAAACUANaNXv///61e/////////////70AAACcAAAAAAAAAAxe////rV7/////////////r6EAAAAAAFIf99+tXv///61e/////////////7+3l9eft5fXn/ffrV7///+tXv////////////+/t5fXn7eXhQAAAAAMXv///61e/////////////+0AAAAAAAAAfv//rV7///+tXv///////////////////////////61e////rV7//////////////////////60AAAAADF7///+tTut7f/////////+9AAAAAAAAAN7//61e////rU7re3////////////////////////+tXv///61O63t///////////////////+tAAAAAAxe///vqUgAAHp/////////r6EAAAAAAFJf//+tXv//76lIAAB6f////////+/ra3tv62t7f///rV7//++pSAAAen/////////v62t7b+trKQAAAAAMXv//7QAAAAAAfv///+/ra2kAAAAAAAAAbvt/rV7//+0AAAAAAH7////v62tpAAAAbAAAAG77f61e///tAAAAAAB+////7+traQAAAGwAAAAAAAAADF7//70AAAAAAN7////tAAAAAAAAAAAAAEgAei1e//+9AAAAAADe////7QAAAAAAAAgAAABIAHotXv//vQAAAAAA3v///+0AAAAAAAAIAAAAAAAAABxe//+/pZQAANbf////vQAAAAAAAAAAAAAAAAA8Xv//v6WUAADW3////70AAAAAAAAAAAAAAAAAPF7//7+llAAA1t////+9AAAAAAAAAAAAAAAAAAAe//////+ft9ff/////7+lAAAAAAAAAAAAAAAAHv//////n7fX3/////+/pQAAAAAAAAAAAAAAAB7//////5+319//////v6UAAAAAAAAAAAAAAAAASmtra2t7f///////////rQAAAAAAAAAAAAAAAEpra2tre3///////////60AAAAAAAAAAAAAAABKa2tra3t///////////+tAAAAAAAAAAAAAAAAAAAAAAAAAHp//////////60AAAAAAAAAAAAAAAAAAAAAAAB6f/////////+tAAAAAAAAAAAAAAAAAAAAAAAAen//////////rQAAAAAAAAAAAAAAAAAAAAAAAAAAfv////////+9AAAAAAAAAAAAAAAAAAAAAAAAAGpra3/////vKQAAAAAAAAAAAAAAAAAAAAAAAAB+/////////70AAAAAAAAAAAAAAAAAAAAAAAAAAF7/////////v7eHgQAAAAAAAAAAAAAAAAAAAAAAAABKa2trKQAAAAAAAAAAAAAAAAAAAAAAAAAAXv////////+/t4UAAAAAAAAAAAAAAAAAAAAAAABe/////////////QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF7///////////+tAAAAAAAAAAAAAAAAAAAAAAAAXv///////////7+lAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABe////////////rQAAAAAAAAAAAAAAAAAAAAAAAEpra2tra2tra2trKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASmtra2tra2traykAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}
-)[rad])
- let nodes=Array.from({length:L},(_,i)=>{
-  let x=i%N-42,z=Math.floor(i/N)-70,mask=bits.charCodeAt(i),adj=[]
-  for(let k=0;k<8;k++)if(mask&(1<<k))adj.push(i+dirs[k])
-  return {x,z,y:floor(x,z),ok:mask!==0,adj}
- })
- nav.set(rad,nodes)
+ let cat=p.breed!=null,rad=cat?1.05:r>.7?.86:.46,body=cat?1.01:.4,h=cat?3.1:1.86
+ if(dist(p,q)<3&&accessible(p,q,body,h))return q
+ const nodes=graph(rad)
+ function snap(v,start){
+  const base=Math.round(v.x)+42+N*(Math.round(v.z)+70)
+  let best=1e6,id=-1
+  function test(o){
+   if(!o?.ok)return
+   let cost=dist(v,o)+Math.abs((v.y||0)-o.y)*1.55
+   if(cost>=best)return
+   if(start&&!accessible(v,o,body,h))cost+=10
+   if(cost<best){id=o.id;best=cost}
+  }
+  if(rad<1){
+   let a=area(v);for(let j=0;j<5;j++)test(nodes[L+a*5+j])
+  }
+  for(let i=-3;i<=3;i++)for(let k=-3;k<=3;k++)test(nodes[base+i+N*k])
+  return id
  }
- let nodes=nav.get(rad)
- function snap(v){
- let k=Math.round(v.x)+42+N*(Math.round(v.z)+70),min=100,id=k
- for(let j=-2;j<=2;j++)for(let m=-2;m<=2;m++){let z=k+j*N+m,n=nodes[z];if(!n?.ok)continue;let score=dist(n,v)+Math.abs(n.y-(v.y||0))*.65;if(score<min){min=score;id=z}}
- return id
- }
- let start=snap(p),end=snap(q),key=rad+':'+end
+ let start=snap(p,true),end=snap(q,false)
+ if(start<0||end<0)return q
+ let key=rad+':'+end
  if(!fields.has(key)){
- if(fields.size>24)fields.delete(fields.keys().next().value)
- let f=new Int16Array(L).fill(-1),todo=[end];f[end]=0
- for(let k=0;k<todo.length;k++){let a=todo[k];for(let b of nodes[a]?.adj||[])if(f[b]<0){f[b]=f[a]+1;todo.push(b)}}
- fields.set(key,f)
+  if(fields.size>=25)fields.delete(fields.keys().next().value)
+  let f=new Int16Array(under).fill(-1),todo=[end];f[end]=0
+  for(let i=0;i<todo.length;i++){let a=todo[i];for(let b of nodes[a].adj)if(f[b]<0){f[b]=f[a]+1;todo.push(b)}}
+  fields.set(key,f)
  }
- let f=fields.get(key),id=start
- for(let j=0;j<3&&f[id]>0;j++){
- let a=nodes[id].adj.filter(i=>f[i]>=0&&f[i]<f[id]&&nodes[i].y-nodes[id].y<.55).sort((i,b)=>dist(nodes[i],q)-dist(nodes[b],q))[0]
- if(a==null||j&&!clear(p,nodes[a],rad))break;let n=nodes[a],blocked=false;for(let h=1;h<=12;h++){let y=floor(p.x+(n.x-p.x)*h/12,p.z+(n.z-p.z)*h/12);if(y>p.y+(n.y-p.y)*h/12+.39)blocked=true}if(blocked&&j)break
- id=a
+ const f=fields.get(key)
+ if(f[start]<0){
+  let best=Infinity
+  for(let dx=-5;dx<=5;dx++)for(let dz=-5;dz<=5;dz++){
+   const a=nodes[start+dx+dz*N]
+   if(a?.ok&&f[a.id]>=0&&dist(a,p)<best&&accessible(p,a,body,h)){best=dist(a,p);start=a.id}
+  }
  }
- return id==end?q:nodes[id]||q
+ let pos=start
+ for(let j=0;j<4&&f[pos]>0;j++){
+  let best=Infinity,id=-1
+  for(let a of nodes[pos].adj)if(f[a]>=0&&f[a]<f[pos]){
+   let cost=dist(nodes[a],q)
+   if(cost<best&&accessible(p,nodes[a],body,h)){best=cost;id=a}
+  }
+  if(id<0)break
+  pos=id
+ }
+ if(pos===end&&accessible(p,q,body,h))return q
+ return nodes[pos]
+}
+// A rotten grate over the laundry sump, and spring-loaded catchers.
+const sump={x:28,z:-33,w:4.4,d:3.2}
+const catches=[[-2.15,-3.6],[-25.9,1.6],[30.4,4.9],[2.9,-25],[-30.4,-32.3],[30.2,-23.4],[-26.5,-59.8],[25.9,-53.4],[2.1,-60]].map(([x,z])=>({x,z}))
+function wet(x,z,pad=0){return Math.abs(x-sump.x)<sump.w/2+pad&&Math.abs(z-sump.z)<sump.d/2+pad}
+function jaw(x,z,pad=0){return catches.findIndex(t=>Math.abs(x-t.x)<.79+pad&&Math.abs(z-t.z)<1.09+pad)}
+function risk(x,z,pad=0){return wet(x,z,pad)||jaw(x,z,pad)>=0}
+function prepareHazards(s){
+ s.springs=catches.map(()=>0);s.collapse=0
+ for(let p of s.ps){p.origin={x:p.x,z:p.z,a:p.a};p.penalty='';p.until=0;p.safe=0;p.returns=0}
+}
+function spot(s,p){
+ const a=p.origin
+ let best=null
+ for(let n=0;n<=5;n++)for(let j=0;j<(n?16:1);j++){
+  const x=a.x+Math.cos(j*Math.PI/8)*n*1.03,z=a.z+Math.sin(j*Math.PI/8)*n*1.03
+  if(inWall(x,z,0,.41,1.87)||floor(x,z)||risk(x,z,.44)||s.ps.some(q=>p!==q&&!q.found&&q.y<1.8&&Math.hypot(x-q.x,z-q.z)<.92))continue
+  best=best||{x,z}
+  if(!s.cs.some(c=>!c.done&&c.y<1.4&&Math.hypot(x-c.x,z-c.z)<c.r+.47))return {x,z}
+ }
+ return best||a
+}
+function leaveCargo(s,p){
+ const c=s.cs[p.hold]
+ if(c&&c.size<3){
+  c.x=p.x;c.z=p.z;c.y=p.y;c.falling=true
+  if(wet(c.x,c.z,c.r)){c.z=sump.z+sump.d/2+.65+c.r;c.y=0}
+ }
+ release(p)
+ if(s.carriers)for(let k=0;k<2;k++)if(s.carriers[k]===p.id){s.carriers[k]=-1;announce(s,'عاد التاج إلى قاعدته')}
+}
+function returnStart(s,p,reason=''){
+ if(!reason&&(p.penalty||p.stun>.001||s.done||s.o.mode>=8&&arenaOut(p)))return false
+ leaveCargo(s,p)
+ const a=spot(s,p)
+ Object.assign(p,{x:a.x,z:a.z,a:p.origin.a,y:0,surface:0,vx:0,vz:0,vy:0,buffer:0,grace:0,stun:.25,
+  grounded:true,hide:false,morph:false,walk:0,trail:0,land:0,dash:0,penalty:'',until:0,safe:0,inspect:0,returns:p.returns+1,inv:reason?2.5:.35})
+ if(p.bot){delete p.brain;p.next=0}
+ tell(p,reason==='water'?'طلعت من المي ورجعت للبداية':reason==='cat'?'أمسكتك القطة!':'رجعت لنقطة البداية')
+ return true
+}
+function detained(s,p){
+ if(!p.penalty)return false
+ if(s.t+1e-7<p.until)return true
+ if(p.penalty==='water'){returnStart(s,p,'water');return true}
+ p.penalty='';p.until=0;p.safe=s.t+1.3;p.inv=1.3
+ tell(p,'انفتحت المصيدة!');return false
+}
+function enterHazard(s,p){
+ if(p.penalty||p.found||p.y>.16||p.vy>0||!p.grounded)return
+ const pool=wet(p.x,p.z),i=jaw(p.x,p.z)
+ if(!pool&&(i<0||s.springs[i]>s.t||p.safe>s.t))return
+ leaveCargo(s,p)
+ const time=pool?5:3
+ Object.assign(p,{vx:0,vz:0,vy:0,walk:0,hide:false,morph:false,dash:0,buffer:0,penalty:pool?'water':'spring',until:s.t+time,inv:time+.2})
+ p.falls++
+ if(pool){s.collapse=s.t+8;p.x=clamp(p.x,sump.x-1.45,sump.x+1.45);p.z=clamp(p.z,sump.z-.96,sump.z+.96)}
+ else{s.springs[i]=s.t+5;p.x=catches[i].x;p.z=catches[i].z}
+ tell(p,pool?'انهارت الأرضية!':'أمسكتك المصيدة!')
 }
 function player(id,info,bot=false){return {id,bot,name:String(info.name||names[id]).slice(0,14),skin:info.skin||0,hat:info.hat||0,coat:info.coat||0,glasses:info.glasses||0,x:(id%3-1)*1.6+(id===0?1.6:id===1?-1.6:0),y:0,z:7+Math.floor(id/3)*1.5,a:Math.PI,vx:0,vz:0,vy:0,e:100,hold:-1,score:0,count:0,max:0,helps:0,esc:0,tricks:0,stun:0,inv:5,cool:0,call:0,tool:0,hide:false,msg:'',say:0,walk:0,trail:0,mask:0,visits:0,quest:0,falls:0,runs:0,caught:0,grounded:true,grace:.09,land:0,buffer:0,lastJump:-10}}
 const tell=(p,msg)=>{p.msg=msg;p.say=2.3}
@@ -800,7 +948,7 @@ function create(opts,people){
    let dx=first&&n<50?(rnd()-.5)*4:(rnd()-.5)*9.7,dz=first&&n<50?2+rnd()*2.7:-10.6+rnd()*19.7
    let q={x:x+dx,z:z+dz}
    if(i===0&&(dz>5.34||dist(home,q)<4.5)||i===7&&dz< -7.3)continue
-   if(Math.abs(dz+7)<1.26+r||solid(q.x,q.z,r+.42,nearby[i]))continue
+   if(risk(q.x,q.z,r+.2)||Math.abs(dz+7)<1.26+r||solid(q.x,q.z,r+.42,nearby[i]))continue
    if(haz.some(a=>dist(a,q)<a.r+r+.13)||s.cs.some(a=>dist(a,q)<a.r+r+.8))continue
    if(Math.abs(dx)>3.6&&dz>4||floor(q.x,q.z)>.01)continue
    if(i===0&&dist(q,{x:0,z:7})<r+1.57)continue
@@ -809,7 +957,7 @@ function create(opts,people){
   // Retry on the open side of the room if the centre is crowded.
   for(let dx=-11;dx<=11;dx+=.8)for(let dz=-5.4;dz<5;dz+=.9){
    let a={x:x+dx,z:z+dz}
-   if(dx< -5||dx>5||solid(a.x,a.z,r+.39,nearby[i])||s.cs.some(b=>dist(a,b)<b.r+r+.5)||haz.some(h=>dist(a,h)<h.r+r))continue
+   if(risk(a.x,a.z,r)||dx< -5||dx>5||solid(a.x,a.z,r+.39,nearby[i])||s.cs.some(b=>dist(a,b)<b.r+r+.5)||haz.some(h=>dist(a,h)<h.r+r))continue
    cheese(a.x,a.z,k,size,lock);return
   }
  }
@@ -835,6 +983,7 @@ function create(opts,people){
  for(let i=0;i<(m==2?3:o.cats);i++)s.cats.push({breed:i,name:breeds[i].name,walk:0,x:[0,-26,27][i],z:[-20,-4,-32][i],a:0,y:0,state:0,target:-1,wait:5+i*2})
  for(let i=0;i<(m==6?8:3);i++)s.robots.push({x:0,z:-10,y:0})
  if(m>=8)arenaStart(s,rnd,cheese)
+ prepareHazards(s)
  return s
 }
 const holders=(s,c)=>s.ps.filter(p=>p.hold==c.id)
@@ -874,7 +1023,7 @@ function dispense(s,p){
  tell(p,'جبنة من القبو • بقي '+s.stock+' من 24')
 }
 function act(s,p,cmd){
- if(p.stun>0||s.done)return
+ if(p.penalty||p.stun>0||s.done)return
  let c=s.cs[p.hold]
  if(cmd==='jump'){
   if(c&&c.size>=3)tell(p,'أفلت الجبن الثقيل أولًا لتقفز')
@@ -889,7 +1038,7 @@ function act(s,p,cmd){
  if(cmd=='cart'&&c&&c.size>=3){c.cart=!c.cart;c.assist[p.id]=1;tell(p,c.cart?'ثبّتّ العربة • سحب أسهل':'فككت العربة')}
  if(cmd=='rope'&&c&&c.size>=3){p.tool=p.tool?0:1;tell(p,p.tool?'حبل طويل • شدّ من بعيد':'قبضة قصيرة')}
  if(cmd=='trap'&&p.cool<=0&&s.o.trick&&s.o.mode!=3){s.traps.push({x:p.x,z:p.z,y:p.y,owner:p.id,ttl:22});p.cool=13;tell(p,'قشرة موز • انتبه لخطواتك')}
- if(cmd=='reset'){release(p);p.x=0;p.z=8;p.y=p.vx=p.vz=p.vy=p.buffer=0;p.grounded=true;p.stun=1;p.inv=5}
+ if(cmd==='reset')returnStart(s,p)
 }
 function deliver(s,c,hs){
  if(c.done)return;c.done=true;s.total+=c.value;s.moved++
@@ -911,11 +1060,19 @@ function ai(s,p){
  let b=p.brain,c=s.cs[p.hold],d=s.o.diff
  if(b.cd>s.t&&b.input)return b.input
  b.cd=s.t+.32-d*.05
+ if(!c)b.tracking=-1
+ else if(c.size>=3){
+  let rem=dist(c,home)
+  if(b.tracking!==c.id||rem<b.best-.65){b.tracking=c.id;b.best=rem;b.progress=s.t}
+  else if(s.t-b.progress>12){
+   b.avoid=c.id;b.skipUntil=s.t+14;b.tracking=-1;release(p);c=null
+  }
+ }
  let target,panic=s.cats.find(k=>k.state>0&&dist(k,p)<4)
  if(c){target=home;if(c.size>=3&&!c.cart&&d>=1)c.cart=true}
  else{
  let req=s.ps.find(h=>h.call>0&&h.hold>=0&&s.cs[h.hold].size>=3)
- let list=s.cs.filter(a=>!a.done&&!a.vault&&!locked(s,a)&&(a.size>=3||!holders(s,a).length))
+ let list=s.cs.filter(a=>!a.done&&!a.vault&&!locked(s,a)&&(a.id!==b.avoid||s.t>b.skipUntil)&&(!holders(s,a).length||a.size>=3&&holders(s,a).length<2))
  function rate(a){return dist(p,a)+(s.ps.some(h=>h.hold===a.id)?9:0)+(a.y>1?4:0)-a.value*(.004+d*.003)+(a.id%5==p.id? -2:0)+(a.id==0&&s.t<12?40:0)}
  let pick=req?s.cs[req.hold]:null;if(!pick){let low=Infinity;for(let a of list){if(a.y>=5)continue;let val=rate(a);if(val<low){low=val;pick=a}}}
  if(!pick){let wanted=keys.filter(k=>(s.o.mode==5?[1,3,4].includes(k.i):true)&&!(s.unlocked&1<<k.i));pick=wanted[p.id%wanted.length]}
@@ -925,16 +1082,14 @@ function ai(s,p){
  }
  let delivering=c&&dist(p,home)<7
  let goal=delivering?{x:((p.id%3)-1)*.8,z:10.4}:path(p,target,c&&c.size>2?1.12:.51)
- let ramp=decks[area(p)]
- if(ramp&&p.grounded&&p.x>ramp.x+2.48&&p.x<ramp.x+3.95&&p.z>ramp.z+7.4&&p.z<ramp.z+9.85&&goal.x<p.x)goal={x:p.x+.02,z:ramp.z+10.6}
  if(p.grounded&&(s.robots.some(o=>dist(o,p)<2.65)||!c&&s.cs.some(k=>!k.done&&k!==target&&dist(k,p)<k.r+.81)||b.stuck))act(s,p,'jump')
  if(p.grounded&&c&&c.size>=3){
   let ax=goal.x-c.x,az=goal.z-c.z
   if(ax*(p.x-c.x)+az*(p.z-c.z)<0){let len=Math.hypot(ax,az)||1,sgn=p.id%2?1:-1;goal={x:c.x+az/len*1.95*sgn,z:c.z-ax/len*1.95*sgn}}
  }
  if(panic&&dist(p,home)>4)goal={x:p.x+(p.x-panic.x)*3,z:p.z+(p.z-panic.z)*3}
- if(s.t-b.last>2){b.stuck=Math.hypot(p.x-b.lx,p.z-b.lz)<.4?(b.stuck||0)+1:0;b.last=s.t;b.lx=p.x;b.lz=p.z;if(b.stuck>=4){release(p);b.stuck=0;b.ret=s.t+3}}
- if(!delivering&&(b.stuck||b.ret>s.t)){let [x,z]=cells[area(p)]||cells[0];goal={x:x+Math.sin(s.t)*4,z:z+Math.cos(s.t)*4}}
+ if(s.t-b.last>2){b.stuck=Math.hypot(p.x-b.lx,p.z-b.lz)<.4?(b.stuck||0)+1:0;b.last=s.t;b.lx=p.x;b.lz=p.z;if(b.stuck>=3){returnStart(s,p,'bot');return {}}}
+ if(b.stuck||b.ret>s.t){let [x,z]=cells[area(p)]||cells[0];goal={x:x+Math.sin(s.t)*4,z:z+Math.cos(s.t)*4}}
  let l=dist(goal,p)||1
  return b.input={x:(goal.x-p.x)/l,z:(goal.z-p.z)/l,run:(!!panic||d>=3&&p.e>40),rate:.56+d*.1}
 }
@@ -961,7 +1116,7 @@ function arenaStart(s,rnd,cheese){
   p.a=seek?Math.PI:p.team?-Math.PI/2:Math.PI/2
   if(seek&&!p.seeker&&p.bot){
    let x=(Math.floor(rnd()*3)-1)*28
-   p.brain.spot={x:x+rnd()*5-2.5,z:-36+rnd()*15}
+   do{p.brain.spot={x:x+rnd()*5-2.5,z:-36+rnd()*15}}while(risk(p.brain.spot.x,p.brain.spot.z,.4))
   }
  }
  const reserve=s.cs.slice(-24)
@@ -971,7 +1126,7 @@ function arenaStart(s,rnd,cheese){
    let count=0
    for(let j=0;j<160&&count<(n===6?6:7);j++){
     const q={x:x+rnd()*22-11,z:-38+rnd()*19}
-    if(solid(q.x,q.z,1.06)||floor(q.x,q.z)>0||s.ps.some(p=>dist(q,p)<1.9)||s.cs.some(c=>dist(q,c)<3))continue
+    if(risk(q.x,q.z,.8)||solid(q.x,q.z,1.06)||floor(q.x,q.z)>0||s.ps.some(p=>dist(q,p)<1.9)||s.cs.some(c=>dist(q,c)<3))continue
     cheese(q.x,q.z,[0,1,2,8][Math.floor(rnd()*4)],2)
     s.cs[s.cs.length-1].spin=rnd()*13.65;count++
    }
@@ -984,7 +1139,7 @@ function announce(s,msg){s.notice=msg;s.flash=2.55}
 function inspectList(s,p){
  const visible=o=>near(p,o,2.65)&&clear(p,o,.07)
  const lst=s.cs.filter(c=>!c.done&&visible(c))
- for(const q of s.ps)if(!q.seeker&&!q.found&&visible(q))lst.push(q)
+ for(const q of s.ps)if(!q.seeker&&!q.found&&!q.penalty&&visible(q))lst.push(q)
  return lst.sort((a,b)=>dist(p,a)-dist(p,b))
 }
 function morph(s,p,on){
@@ -1028,7 +1183,7 @@ function hideAct(s,p,a){
  }
 }
 function crownAct(s,p,a){
- if(p.stun>0||s.prep>0)return
+ if(p.penalty||p.stun>0||s.prep>0)return
  const i=p.team,j=1-i,thief=s.ps[s.carriers[i]]
  if(a==='help'&&!p.cool&&p.e>=8){p.cool=6;p.dash=.46;p.e-=8;p.call=.48}
  if(a!=='grab'||p.nextCheck>0)return
@@ -1048,7 +1203,7 @@ let partyGrid
 const routes=new Map()
 function flatRoute(p,end){
  const W=83,N=W*27,at=(x,z)=>x+41+(z+41)*W
- const good=(x,z)=>!solid(x,z,.49)&&!boardHits(x,z,0,1.87,.46)
+ const good=(x,z)=>!risk(x,z,.31)&&!solid(x,z,.49)&&!boardHits(x,z,0,1.87,.46)
  const sight=(a,b)=>{
   const n=Math.ceil(dist(a,b)*3)
   for(let j=1;j<=n;j++)if(!good(a.x+(b.x-a.x)*j/n,a.z+(b.z-a.z)*j/n))return false
@@ -1091,7 +1246,7 @@ function flatRoute(p,end){
  return o===b&&sight(p,end)?end:o
 }
 function partyBot(s,p){
- const brain=p.brain||(p.brain={pace:.9+rnd()*.14}),l=s.o.diff??2,commands=[]
+ const brain=p.brain||(p.brain={pace:1}),l=s.o.diff??2,commands=[]
  let q,run=true
  if(s.seek){
   if(!p.seeker){
@@ -1137,6 +1292,16 @@ function partyBot(s,p){
   if(!carrying&&!defender&&s.carriers[j]>=0)q=t||arenaBase[i];if(defender&&t&&dist(p,arenaBase[i])>15+l*2)q=arenaBase[i]
   if(dist(p,q)<.8&&q!==t)return {actions:commands}
  }
+ if(!brain.progress||s.t>=brain.progress){
+  if(brain.progress&&dist(p,q)>2.3&&Math.hypot(p.x-brain.lastX,p.z-brain.lastZ)<.5){
+   brain.stuck=(brain.stuck||0)+1;brain.next=0
+   if(brain.stuck>=3){returnStart(s,p,'bot');return {}}
+   if(p.grounded)commands.push('jump')
+   brain.detour=s.t+1.3
+  }else brain.stuck=0
+  brain.lastX=p.x;brain.lastZ=p.z;brain.progress=s.t+2.2
+ }
+ if(brain.detour>s.t){let [x,z]=cells[area(p)];q={x,z,y:0}}
  if(!brain.next||s.t>brain.next){
   brain.next=s.t+.16;brain.node=flatRoute(p,q)
  }
@@ -1150,14 +1315,17 @@ function arenaStep(s,dt,inputs){
  if(s.prep>0)s.prep=Math.max(0,s.prep-dt);else s.left=Math.max(0,s.left-dt)
  if(release){
   announce(s,s.seek?'بدأ البحث!':'انطلقوا!')
-  if(s.seek)for(const p of s.ps)if(!p.seeker&&!p.morph)morph(s,p,true)
+  if(s.seek)for(const p of s.ps)if(!p.penalty&&!p.seeker&&!p.morph)morph(s,p,true)
  }
  for(let p of s.ps){
   for(const k of ['stun','inv','recover','say','cool','call','land','nextCheck','scan','dash'])p[k]=Math.max(0,p[k]-dt)
+  if(detained(s,p)){if(inputs[p.id])inputs[p.id].actions=[];continue}
+  unclip(p,.4)
   const frozen=arenaOut(p)||s.prep>0&&(!s.seek||p.seeker)
   const h=!frozen&&p.bot?partyBot(s,p):inputs[p.id]||{}
   const acts=h.actions||[];h.actions=[]
   if(frozen){p.walk=p.vx=p.vz=0;continue}
+  if(acts.includes('reset')&&returnStart(s,p))continue
   for(const a of acts){
    if(a==='jump'&&p.grounded&&!p.morph&&!p.stun&&p.e>5){p.vy=9.65;p.grounded=false;p.e-=5;p.lastJump=s.t}
    else if(s.seek)hideAct(s,p,a);else crownAct(s,p,a)
@@ -1174,7 +1342,7 @@ function arenaStep(s,dt,inputs){
   const b=1-Math.exp(-dt*18),ox=p.x,oz=p.z
   p.vx+=(x*speed-p.vx)*b;p.vz+=(z*speed-p.vz)*b
   shove(p,p.vx*dt,p.vz*dt,.4);vertical(p,dt)
-  for(const v of s.ps)if(v!==p&&!arenaOut(v)&&!v.morph&&near(v,p,.73)){
+  for(const v of s.ps)if(v!==p&&!v.penalty&&!arenaOut(v)&&!v.morph&&near(v,p,.73)){
    if(p.bot&&go&&Math.abs(x)>.4)shove(p,0,Math.sign(x)*dt*3.1,.4)
    separation(p,v,.73)
   }
@@ -1182,6 +1350,7 @@ function arenaStep(s,dt,inputs){
   if(s.seek)for(const v of s.ps)if(v!==p&&v.morph&&!v.found&&near(p,v,1.1))separation(p,v,.93)
   p.z=clamp(p.z,-41.38,-14.62)
   p.walk=Math.hypot(p.x-ox,p.z-oz)/dt;p.trail+=dt*p.walk
+  enterHazard(s,p);if(p.penalty)continue
   if(!s.seek&&carrying&&near(p,arenaBase[p.team],2.25)){
    s.goals[p.team]++;s.carriers[1-p.team]=-1;p.count++;p.score+=80
    announce(s,p.name+' أوصل التاج!')
@@ -1208,7 +1377,10 @@ function step(s,dt,inputs){
  if((p.mask&26)===26)badge(p,21)
  if(p.y>.65&&s.t-p.lastJump<1.1&&s.robots.some(r=>dist(r,p)<1.35))badge(p,12)
  for(let k of ['say','call','stun','inv','cool'])p[k]=Math.max(0,p[k]-dt)
+ if(detained(s,p)){if(inputs[p.id])inputs[p.id].actions=[];continue}
+ unclip(p,.4)
  let h=p.bot?ai(s,p):inputs[p.id]||{}
+ if(h.actions?.includes('reset')){h.actions=[];if(returnStart(s,p))continue}
  if(h.actions){for(let a of h.actions)act(s,p,a);h.actions=[]}
  let c=s.cs[p.hold],x=h.x||0,z=h.z||0,l=Math.hypot(x,z)
  if(l>1){x/=l;z/=l}
@@ -1243,6 +1415,7 @@ function step(s,dt,inputs){
  if(p.z===prevZ)p.vz=0
  vertical(p,dt)
  dynamic(s,p)
+ enterHazard(s,p);if(p.penalty)continue
  
  p.walk=active?Math.hypot(p.x-prevX,p.z-prevZ)/dt+(heavy?1:0):0;p.trail+=dt*p.walk
  for(let k of keys)if(!(s.unlocked&1<<k.i)&&near(k,p,1.45)){s.unlocked|=1<<k.i;p.mask|=1<<k.i;tell(p,'مفتاح '+rooms[k.i]+' • '+keyCount(s)+' / 9');if(s.unlocked===511){s.boss='انفتحت ثلاجة القبو! فيها ٢٤ قطعة';s.say=6;for(let m of s.ps)tell(m,s.boss)}}
@@ -1288,6 +1461,7 @@ function step(s,dt,inputs){
   shove(c,u*gap*weight,v*gap*weight,c.r*.94)
   shove(q,-u*gap*(1-weight),-v*gap*(1-weight),q.r*.94);q.falling=true
  }
+ if(wet(c.x,c.z)&&c.y<.2&&!hs.length){c.z=sump.z+Math.sign(c.z-sump.z||1)*(sump.d/2+.25+c.r);c.vx=c.vz=0}
  let newDist=dist(c,home)
  if(newDist<c.best&&hs.length){
  let delta=c.best-newDist,sum=hs.reduce((a,p)=>a+(c.weights?.[p.id]||1),0)
@@ -1297,42 +1471,45 @@ function step(s,dt,inputs){
  let live=hs.filter(p=>p.hold===c.id);if(live.length&&newDist<2.35&&c.y<1.5)deliver(s,c,live)
  }
  for(let [i,k] of s.cats.entries()){
- k.wait-=dt;k.walk=0;if(k.state==0&&k.wait>0)continue
- let prev=k.target,t=s.ps.filter(p=>p.inv<=0&&dist(p,home)>5&&dist(p,k)<(p.hide?1.8:p.hold>=0&&s.cs[p.hold].k==5?15:p.walk>5||s.event==4&&s.evTime>0?12:8)&&clear(p,k,.12)).sort((a,b)=>dist(k,a)-dist(k,b))[0]
+ k.wait-=dt;k.walk=0;unclip(k,1.01);if(k.state==0&&k.wait>0)continue
+ let prev=k.target,t=s.ps.filter(p=>!p.penalty&&p.inv<=0&&dist(p,home)>5&&dist(p,k)<(p.hide?1.8:p.hold>=0&&s.cs[p.hold].k==5?15:p.walk>5||s.event==4&&s.evTime>0?12:8)&&clear(p,k,.12)).sort((a,b)=>dist(k,a)-dist(k,b))[0]
  k.target=t?t.id:-1
  if(prev>=0&&!t){s.ps[prev].esc++;badge(s.ps[prev],11)}
- if(t){k.mem={x:t.x,z:t.z};k.wait=3;k.state=2}
+ if(t){k.mem={x:t.x,z:t.z,y:t.y};k.wait=3;k.state=2}
  else if(k.wait<0||!k.mem){let j=Math.floor((s.t/10+i*3)%9),[x,z]=cells[j];k.mem={x:x+1,z:z-3};k.wait=11;k.state=1}
  else k.state=1
- if(k.stuck>.6){
-  k.stuck=0;k.next=s.t+.52
-  let best=Infinity
-  for(let j=0;j<12;j++){
-   let q={x:k.x+Math.cos(j*.523599)*1.68,z:k.z+Math.sin(j*.523599)*1.68}
-   let cost=dist(q,k.mem)
-   if(cost<best&&!solid(q.x,q.z,1.21)&&clear(k,q,1.01)&&floor(q.x,q.z)<=k.y+.15){best=cost;k.goal=q}
+ if(!k.check||s.t>=k.check){
+  if(k.check&&Math.hypot(k.x-k.px,k.z-k.pz)<.48&&dist(k,k.mem)>1.35){
+   k.turn=s.t+1.55;k.next=0
+   let options=[]
+   for(let m=0;m<16;m++){
+    let a=m*Math.PI/8,x=k.x+Math.sin(a)*2.6,z=k.z+Math.cos(a)*2.6
+    let b={x,z,y:floor(x,z)}
+    if(accessible(k,b,1.01,3.1)&&!s.cats.some(other=>other!==k&&dist(b,other)<2.1))options.push(b)
+   }
+   k.escape=options.sort((a,b)=>dist(a,k.mem)-dist(b,k.mem))[0]
+   if(!k.escape){k.turn=0;k.wait=0}
   }
+  k.check=s.t+1.35;k.px=k.x;k.pz=k.z
  }
- if(!k.next||k.next<s.t){k.next=s.t+.18;k.goal=path(k,k.mem,1.02)}
+ if(!k.next||k.next<s.t){k.next=s.t+.18;k.goal=k.turn>s.t&&k.escape?k.escape:path(k,k.mem,1.02)}
  let a=k.goal,d=dist(a,k)||1,speed=t?5.15:2.95
- if(dist(k,k.mem)>.4&&d>.025){
+ if((k.turn>s.t||dist(k,k.mem)>.4)&&d>.025){
   let da=Math.atan2(a.x-k.x,a.z-k.z)-k.a,step=Math.min(speed*dt,d)
   k.a+=clamp(Math.atan2(Math.sin(da),Math.cos(da)),-7*dt,7*dt)
   let x=k.x,z=k.z,u=(a.x-x)/d,v=(a.z-z)/d
   shove(k,u*step,v*step,1.01)
-  let nose={x:k.x+.97*Math.sin(k.a),z:k.z+.97*Math.cos(k.a)}
   for(let other of s.cats)if(other!==k&&dist(k,other)<2.2&&dist(k,other)<Math.hypot(other.x-x,other.z-z)){
    k.x=x;k.z=z;shove(k,v*step,-u*step,1.01);break
   }
-  if(solid(nose.x,nose.z,.98)&&!solid(x+.97*Math.sin(k.a),z+.97*Math.cos(k.a),.98)){k.x=x;k.z=z;k.next=0}
-  k.y=support(k.x,k.z,k.y);k.walk=Math.min(1,Math.hypot(k.x-x,k.z-z)/(dt*speed))
+  k.y=support(k.x,k.z,k.y,1.01);k.walk=Math.min(1,Math.hypot(k.x-x,k.z-z)/(dt*speed))
  }
  k.stuck=dist(k,k.mem)>.7&&k.walk<.12?(k.stuck||0)+dt:0
- if(t&&near(k,t,2.13)){t.caught++;act(s,t,'reset');tell(t,'وقعت في قبضة '+k.name+'!');k.wait=4;k.state=0;k.target=-1}
+ if(t&&!t.penalty&&near(k,t,2.13)&&!inWall((k.x+t.x)/2,(k.z+t.z)/2,(k.y+t.y)/2,.18,1)){t.caught++;returnStart(s,t,'cat');tell(t,'وقعت في قبضة '+k.name+'!');k.wait=4;k.state=0;k.target=-1}
  }
  if(s.left===0||s.o.mode!=7&&(([1,5].includes(s.o.mode)?s.cs[0].done:s.moved===s.cs.length)||s.o.mode==4&&s.ps.some(p=>p.count>=5)))s.done=true
 }
-return {inspectList,arenaBase,arenaOut,vault,capacity,atVault,keyCount,breeds,surfaces,ground,cameraBlock,quests,names,rooms,modes,kinds,cells,home,dist,clamp,area,blocks,haz,keys,decks,floor,solid,create,step,act,near,holders,nearest,locked}
+return {waypoint,inWall,path,unclip,accessible,wet,risk,sump,catches,inspectList,arenaBase,arenaOut,vault,capacity,atVault,keyCount,breeds,surfaces,ground,cameraBlock,quests,names,rooms,modes,kinds,cells,home,dist,clamp,area,blocks,haz,keys,decks,floor,solid,create,step,act,near,holders,nearest,locked}
 })()
 if(typeof module!='undefined')module.exports=House
 
@@ -1353,7 +1530,7 @@ if(typeof module!='undefined')module.exports=House
 // The authoritative simulation runs in the host's own page.
 // Only the handshake needs a rendezvous service. No game server or installation.
 const DirectRoom=(()=>{
- const prefix='cc-pantry-44-',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+ const prefix='cc-pantry-45-',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
  const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('')
  const strip=s=>String(s||'').replace(/[<>&"'\u0000-\u001f\u202a-\u202e]/g,'').trim().slice(0,14)||'ضيف'
  const num=(v,max)=>Math.min(max,Math.max(0,Number(v)|0))
@@ -1579,7 +1756,7 @@ const DirectRoom=(()=>{
   }catch{}
   if(!gl){fail();no(Error('WebGL'));return}
   let js=document.createElement('script')
-  js.src='./game-996f18a755.js'
+  js.src='./game-a7eeed1958.js'
   js.onerror=()=>{ui.innerHTML='<div class="panel center card"><h2>لم يكتمل تحميل اللعبة</h2><button onclick="location.reload()">إعادة المحاولة</button></div>';no(Error('load'))}
   js.onload=()=>{if(!window.gameReady){fail();no(Error('init'))}else ok()}
   document.body.appendChild(js)

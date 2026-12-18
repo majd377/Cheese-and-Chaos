@@ -1,11 +1,11 @@
-const prefix='cheese-pulse-'+encodeURIComponent(self.registration.scope)+'-',name=prefix+'996f18a755'
+const prefix='cheese-pulse-'+encodeURIComponent(self.registration.scope)+'-',name=prefix+'a7eeed1958'
 const url=p=>new URL(p,self.registration.scope).href
-const assets=['./','./game-996f18a755.js','./mouse-180.png','./mouse-192.png','./mouse-512.png','./mouse-mask.png','./manifest.webmanifest'].map(url)
+const assets=['./','./game-a7eeed1958.js','./mouse-180.png','./mouse-192.png','./mouse-512.png','./mouse-mask.png','./manifest.webmanifest'].map(url)
 const valid=(r,src)=>r.ok&&!r.redirected&&new URL(r.url).origin===self.location.origin&&(!src.endsWith('.png')||r.headers.get('content-type')?.startsWith('image/'))
 async function storeAsset(cache,src){
  const r=await fetch(src,{credentials:'same-origin',cache:'no-cache'})
  if(!valid(r,src)||src.endsWith('.js')&&!r.headers.get('content-type')?.includes('javascript'))throw Error('Incomplete asset')
- if(src===assets[0]&&!(await r.clone().text()).includes('996f18a755'))throw Error('Version mismatch')
+ if(src===assets[0]&&!(await r.clone().text()).includes('a7eeed1958'))throw Error('Version mismatch')
  await cache.put(src,r)
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
