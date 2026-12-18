@@ -1,0 +1,39 @@
+{
+  "name": "عصابة الجبن",
+  "short_name": "عصابة الجبن",
+  "description": "اجمع الجبن واهرب من القطط. العب وحدك أو مع أصدقائك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10182c",
+  "theme_color": "#10182c",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./mouse-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./mouse-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./mouse-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
